@@ -580,8 +580,7 @@ footer{text-align:center;font-size:10.5px;color:var(--faint);padding:34px 0 12px
         <li>
           <div class="t">18:30 之后</div>
           <div class="n">晚餐<small>餐厅待定 —— 告我一声我填进来</small></div>
-          <div class="desc">地点定了之后我会补上地址、官网、菜单和路线。保底方案：酒店往北的 9th Ave 餐厅街，走路 5–10 分钟。</div>
-          <div class="place" data-p="ninthave"></div>
+          <div class="desc">地点定了之后我会补上地址、官网、菜单和路线。还没定的话，「吃什么」里<b>酒店附近备选</b>那张卡有三家走得到的中餐馆。</div>
           <div class="tags"><span class="tag eat">晚餐</span><span class="tag opt">待定</span></div>
         </li>
       </ul>
@@ -928,13 +927,12 @@ footer{text-align:center;font-size:10.5px;color:var(--faint);padding:34px 0 12px
     <div class="dish">天气太差或不想出馆时的保底：不用穿脱大衣、不用重新排队安检。有高脚椅，可以请店员帮忙热奶</div>
   </div>
   <div class="fcard">
-    <div class="fh"><div><div class="name">酒店附近备选</div><div class="cn">步行 3–10 分钟 · 三家中餐 + 9th Ave 餐厅街</div></div>
+    <div class="fh"><div><div class="name">酒店附近备选</div><div class="cn">步行 3–10 分钟 · 三家中餐馆</div></div>
       <div class="when">备选 · 任意晚餐</div></div>
-    <div class="dish">走不动、或者当天订位落空时的保底，下面几个都在步行范围内：<b>China Xiang 中国湘</b>（42 街，约 3 分钟，<b>湘菜，离酒店最近</b>，不订位）、<b>Sky Pavilion 川雲涧</b>（42 街，约 5 分钟，川菜，天天开到 22:30）、<b>Café China 傾國傾城</b>（37 街，约 10 分钟，川菜，Resy 可订）；都不想选就直接去 9th Ave —— 从 39 街往北是曼哈顿餐厅最密集的一段，各国菜系都有，价格更友好</div>
+    <div class="dish">走不动、或者当天订位落空时的保底，下面几个都在步行范围内：<b>China Xiang 中国湘</b>（42 街，约 3 分钟，<b>湘菜，离酒店最近</b>，不订位）、<b>Sky Pavilion 川雲涧</b>（42 街，约 5 分钟，川菜，天天开到 22:30）、<b>Café China 傾國傾城</b>（37 街，约 10 分钟，川菜，Resy 可订）。都不用提前订位，哪家排队短就去哪家</div>
     <div class="place" data-p="chinaxiang"></div>
     <div class="place" data-p="skypav"></div>
     <div class="place" data-p="cafechina"></div>
-    <div class="place" data-p="ninthave"></div>
   </div>
 </section>
 
@@ -1157,8 +1155,6 @@ var P = {
     booked:"已订位 · 12/15（周二）5:45 PM · 4 位成人 + 1 婴儿",
     links:[["⭐ 米其林指南","https://guide.michelin.com/us/en/new-york-state/new-york/restaurant/cheli"],
            ["📋 查菜单","https://www.google.com/search?q=CheLi+19+St+Marks+Place+New+York+menu"]]},
-  ninthave:{cn:"第九大道餐厅街", en:"9th Avenue, Hell's Kitchen",
-    addr:"9th Ave & W 42nd St, New York, NY 10036", tip:"酒店步行 5–10 分钟，餐厅最密集的保底选择"},
   skypav:{cn:"Sky Pavilion 川雲涧", en:"Sky Pavilion",
     addr:"325 W 42nd St, New York, NY 10036", tip:"酒店附近备选 · 川菜 · 步行约 5 分钟 · 每天 11:30–22:30", tel:"+16463719839",
     links:[["🌐 官网","https://www.skypavilionnyc.com/"],
@@ -1295,7 +1291,7 @@ var LR = {
 /* 没有自己卡片的地点，指向哪一张卡 */
 var LRMAP = {
   tridim:"restaurant", donglai:"restaurant", lunar:"restaurant", cheli:"restaurant",
-  minetta:"restaurant", chowhouse:"restaurant", mountain:"restaurant", ninthave:"restaurant",
+  minetta:"restaurant", chowhouse:"restaurant", mountain:"restaurant",
   skypav:"restaurant", cafechina:"restaurant", chinaxiang:"restaurant",
   cpark72:"cpark81", bethesda:"cpark81", cpmall:"cpark81", bowbridge:"cpark81",
   phlchinatown:"emei"
