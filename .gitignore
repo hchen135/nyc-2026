@@ -1,0 +1,5 @@
+.DS_Store
+
+# MET 官方楼层图原件（版权材料，仅本地给生成脚本用）
+# 站点只加载裁剪后的 maps/met_f1.png / met_f2.png
+maps/MET_floor*.png

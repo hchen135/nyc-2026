@@ -211,6 +211,10 @@ details.gw[open] > summary,details.bx[open] > summary{border-bottom:1px solid va
 .endrow .ev span{color:var(--muted);font-size:11.5px;word-break:break-word}
 .endrow button{flex:0 0 auto}
 
+.smap{flex:0 0 auto;width:30px;height:30px;border-radius:3px;display:flex;align-items:center;justify-content:center;
+  font-size:14px;text-decoration:none;border:1px solid var(--blueline);background:var(--card);color:var(--blue)}
+.smap:active{background:#2f3540}
+
 /* ---------- TOOLBAR ---------- */
 .toolbar{display:flex;gap:7px;align-items:center;margin:0 0 16px;flex-wrap:wrap}
 .toolbar .btn{padding:8px 13px;font-size:12px}
@@ -289,6 +293,173 @@ details.gw[open] > summary,details.bx[open] > summary{border-bottom:1px solid va
 .todo label small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
 .todo input:checked + label{opacity:.38;text-decoration:line-through}
 
+/* ---------- ANIMATED DAY ROUTE MAP ---------- */
+.rmap{margin:0 0 15px;border:1px solid var(--line);border-radius:4px;overflow:hidden;
+  background:var(--card);box-shadow:var(--shadow)}
+.rmh{display:flex;align-items:center;gap:10px;padding:11px 12px;border-bottom:1px solid var(--line2)}
+.rmh .ic{flex:0 0 30px;height:30px;border-radius:3px;display:flex;align-items:center;justify-content:center;
+  font-size:15px;background:var(--card2);border:1px solid var(--line)}
+.rmh .tx{flex:1;min-width:0}
+.rmh .tx b{display:block;font-size:13px;font-weight:700;line-height:1.3;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rmh .tx span{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rmb{flex:0 0 auto;width:28px;height:28px;border-radius:3px;border:1px solid var(--goldline);
+  background:var(--goldbg);color:var(--gold);font-size:12px;cursor:pointer;font-family:inherit;line-height:1;padding:0}
+.rmb:active{background:rgba(201,163,92,.26)}
+.rmwrap{position:relative;width:100%;overflow:hidden;background:#101218}
+.rmstage{position:absolute;inset:0;transform-origin:0 0;--cs:1;--sw:3.4;
+  transition:transform 780ms cubic-bezier(.42,.03,.2,1);will-change:transform;backface-visibility:hidden}
+.rmstage > img{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s}
+.rmstage > img.on{opacity:1}
+.rmstage > svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rmstage svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rmstage svg path.bs{stroke-width:calc(var(--sw) * 1px);opacity:.3}
+.rmstage svg path.bs.dsh{stroke-dasharray:calc(var(--sw)*2.2px) calc(var(--sw)*2.2px);opacity:.3}
+.rmstage svg path.gl{stroke-width:calc(var(--sw) * 3.2px);opacity:.14;filter:blur(1px)}
+.rmstage svg path.lv{stroke-width:calc(var(--sw) * 1.45px)}
+.rmstage svg path.lv[data-md="lift"]{opacity:.62;stroke-width:calc(var(--sw) * 1.1px)}
+.rmstage svg path.gl[data-md="lift"]{opacity:.08}
+.rmap.lt .rmstage svg path.gl[data-md="lift"]{opacity:.5}
+/* --- 多楼层叠放（MET 馆内图）：当前楼层淡入盖住上一层 --- */
+.rmstage > img.fl{opacity:0;transition:opacity .62s ease}
+.rmstage > img.fl.on{opacity:1}
+.rmstage svg path.vt{display:none}
+.rmstage svg path.xf,.rmstage .mk.xf{opacity:0!important;pointer-events:none}
+.rmstage svg path[data-f]{transition:opacity .45s}
+.rmstage .mk[data-f]{transition:opacity .45s}
+/* 上下楼：在电梯 / 楼梯口画一圈脉冲 */
+.rmstage .lift{position:absolute;width:26px;height:26px;border-radius:50%;z-index:5;
+  transform:translate(-50%,-50%) scale(var(--cs));border:2.5px solid #a8651a;opacity:0;
+  background:rgba(255,255,255,.55);transition:opacity .3s}
+.rmstage .lift.on{opacity:1;animation:liftp 1.15s ease-out infinite}
+@keyframes liftp{0%{box-shadow:0 0 0 0 rgba(168,101,26,.5)}100%{box-shadow:0 0 0 16px rgba(168,101,26,0)}}
+.flsw{flex:0 0 auto;display:flex;gap:4px}
+.flsw button{font-family:inherit;cursor:pointer;font-size:9.5px;font-weight:800;letter-spacing:.03em;
+  padding:5px 7px;border-radius:3px;line-height:1;border:1px solid var(--line);
+  background:var(--card2);color:var(--muted)}
+.flsw button.on{border-color:var(--goldline);background:var(--goldbg);color:var(--gold)}
+/* markers */
+.rmstage .mk{position:absolute;transform:translate(-50%,-50%) scale(var(--cs));z-index:3}
+.rmstage .mk .dot{display:flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;
+  font-style:normal;font-size:10px;font-weight:800;color:#14161b;background:var(--gold);
+  box-shadow:0 0 0 2px rgba(16,18,24,.9), 0 2px 7px rgba(0,0,0,.55);transition:transform .3s, background .3s}
+.rmstage .mk.ac .dot{background:#fff;transform:scale(1.32)}
+.rmstage .mk.dn .dot{background:var(--green)}
+/* ★ 名作标记：常亮，走到那一段时弹出说明 */
+.rmstage .mk.st{z-index:2}
+.rmstage .mk.st .dot{width:16px;height:16px;font-size:10px;background:#fff;color:#a8651a;
+  box-shadow:0 0 0 2px #a8651a, 0 2px 6px rgba(0,0,0,.45)}
+.rmstage .mk.st.ac .dot{background:#a8651a;color:#fff;box-shadow:0 0 0 2px #fff,0 2px 8px rgba(0,0,0,.5)}
+.rmap.lt .mk.st .dot{background:#fff;color:#a8651a;box-shadow:0 0 0 2px #a8651a,0 2px 6px rgba(0,0,0,.25)}
+.rmap.lt .mk.st.ac .dot{background:#a8651a;color:#fff;box-shadow:0 0 0 2px #fff,0 2px 8px rgba(0,0,0,.35)}
+.rmstage .mk.st .chip{border-color:#a8651a}
+.rmstage .mk.st .chip em{color:#a8651a}
+.rmstage .mk .chip{position:absolute;top:50%;transform:translateY(-50%);white-space:nowrap;
+  background:rgba(16,18,24,.93);border:1px solid var(--goldline);border-radius:3px;padding:4px 8px;
+  opacity:0;transition:opacity .28s;pointer-events:none;backdrop-filter:blur(4px)}
+.rmstage .mk.r .chip{left:15px}
+.rmstage .mk.l .chip{right:15px}
+.rmstage .mk.ac .chip{opacity:1}
+.rmstage .mk .chip b{display:block;font-size:10.5px;font-weight:700;color:var(--ink);line-height:1.25}
+.rmstage .mk .chip em{display:block;font-style:normal;font-size:9px;color:var(--gold);margin-top:1px;letter-spacing:.04em}
+.rmstage .hd{position:absolute;width:11px;height:11px;border-radius:50%;background:#fff;z-index:4;
+  transform:translate(-50%,-50%) scale(var(--cs));box-shadow:0 0 0 3px rgba(255,255,255,.22),0 0 12px 3px rgba(255,255,255,.5);
+  opacity:0;transition:opacity .25s}
+.rmstage .hd.on{opacity:1}
+/* caption + footer */
+.rmcap{position:absolute;left:0;right:0;bottom:0;z-index:6;padding:22px 12px 11px;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(13,15,19,.86) 52%,rgba(13,15,19,.95));
+  font-size:12px;line-height:1.45;color:var(--ink2);min-height:38px}
+.rmcap b{color:var(--ink);font-weight:700}
+.rmcap .md{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:2px;
+  margin-right:7px;vertical-align:1px;border:1px solid currentColor;opacity:.95}
+.rmbar{position:absolute;left:0;bottom:0;height:2px;z-index:7;background:var(--gold);width:0;transition:width .12s linear}
+.rmfoot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;border-top:1px solid var(--line2);
+  background:var(--bg2)}
+.rmfoot .lg{display:flex;gap:7px;flex-wrap:wrap;flex:1;min-width:0}
+.rmfoot .lg span{font-size:9.5px;font-weight:700;letter-spacing:.04em;display:inline-flex;align-items:center;gap:4px;color:var(--muted)}
+.rmfoot .lg span i{display:inline-block;width:13px;height:2.5px;border-radius:2px;font-style:normal}
+.rmfoot .at{font-size:9px;color:var(--faint);letter-spacing:.02em;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){
+  .rmstage{transition:none}
+}
+/* --- 浅色地图 --- */
+.rmap.lt .rmwrap{background:#eceae4}
+.rmap.lt .rmstage svg path.bs{opacity:.34}
+.rmap.lt .rmstage svg path.bs.dsh{opacity:.45}
+/* 浅色底图上给路线加白色外廓，否则压不住米黄色的马路 */
+.rmap.lt .rmstage svg path.gl{stroke:#fff;opacity:.9;filter:none;stroke-width:calc(var(--sw) * 2.9px)}
+.rmap.lt .rmstage svg path.lv{stroke-width:calc(var(--sw) * 1.7px)}
+.rmap.lt .mk .dot{color:#fff;background:#8a6412;
+  box-shadow:0 0 0 2px rgba(255,255,255,.95), 0 2px 7px rgba(0,0,0,.3)}
+.rmap.lt .mk.dn .dot{background:#13704a}
+.rmap.lt .mk.ac .dot{background:#14161b;color:#fff}
+.rmap.lt .mk .chip{background:rgba(255,255,255,.95);border-color:rgba(20,22,27,.2)}
+.rmap.lt .mk .chip b{color:#1b1d22}
+.rmap.lt .mk .chip em{color:#8a6412}
+.rmap.lt .hd{background:#14161b;
+  box-shadow:0 0 0 3px rgba(20,22,27,.22), 0 0 12px 3px rgba(0,0,0,.3)}
+.rmap.lt .rmcap{color:#3a3f48;
+  background:linear-gradient(180deg,rgba(246,245,241,0),rgba(246,245,241,.9) 50%,rgba(246,245,241,.97))}
+.rmap.lt .rmcap b{color:#14161b}
+.rmap.lt .rmbar{background:#8a6412}
+
+/* ---------- LACTATION ICON + MODAL ---------- */
+.lrbtn{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;padding:6px 11px;border-radius:3px;
+  border:1px solid rgba(214,142,170,.42);background:rgba(214,142,170,.12);color:#e6adc4;font-weight:700;
+  cursor:pointer;font-family:inherit;line-height:1.3;transition:background .15s}
+.lrbtn:active{background:rgba(214,142,170,.26)}
+.lrbtn i{font-style:normal;font-size:14px;line-height:1}
+.lrgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:4px}
+.lrcell{display:flex;align-items:center;gap:9px;text-align:left;padding:11px 11px;border-radius:3px;cursor:pointer;
+  border:1px solid rgba(214,142,170,.3);background:rgba(214,142,170,.07);color:var(--ink);font-family:inherit}
+.lrcell:active{background:rgba(214,142,170,.18)}
+.lrcell i{flex:0 0 auto;font-style:normal;font-size:19px;line-height:1}
+.lrcell .lc{flex:1;min-width:0}
+.lrcell .lc b{display:block;font-size:12.5px;font-weight:700;line-height:1.3;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrcell .lc span{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+#lrov{position:fixed;inset:0;z-index:120;background:rgba(8,9,12,.72);backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);display:none;align-items:flex-end;justify-content:center;padding:0}
+#lrov.on{display:flex}
+@media(min-width:721px){#lrov{align-items:center;padding:24px}}
+#lrcard{width:100%;max-width:560px;max-height:86vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:var(--card);border:1px solid rgba(214,142,170,.3);border-radius:10px 10px 0 0;
+  box-shadow:0 -10px 50px rgba(0,0,0,.6);transform:translateY(24px);transition:transform .25s;
+  padding-bottom:calc(14px + var(--safe-b))}
+#lrov.on #lrcard{transform:translateY(0)}
+@media(min-width:721px){#lrcard{border-radius:6px}}
+.lrh{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;gap:12px;padding:16px 16px 13px;
+  background:var(--card);border-bottom:1px solid var(--line)}
+.lrh .li{flex:0 0 38px;height:38px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:19px;
+  background:rgba(214,142,170,.14);border:1px solid rgba(214,142,170,.34)}
+.lrh .lt{flex:1;min-width:0}
+.lrh .lt b{display:block;font-size:15.5px;font-weight:700;line-height:1.35}
+.lrh .lt span{display:block;font-size:11.5px;color:var(--muted);margin-top:3px}
+.lrh .lx{flex:0 0 auto;border:1px solid var(--line);background:var(--raise);color:var(--ink2);border-radius:3px;
+  width:30px;height:30px;font-size:15px;cursor:pointer;font-family:inherit;line-height:1}
+.lrb{padding:14px 16px 4px}
+.lrb .lrow{display:flex;gap:11px;font-size:13.5px;padding:8px 0;border-bottom:1px solid var(--line2)}
+.lrb .lrow:last-of-type{border-bottom:0}
+.lrb .lrow b{flex:0 0 62px;color:var(--faint);font-weight:700;font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;padding-top:3px}
+.lrb .lrow span{flex:1;min-width:0;color:var(--ink2)}
+.lrb .lrow span em{font-style:normal;color:var(--ink)}
+.lrfeat{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}
+.lrfeat span{font-size:10.5px;padding:3px 8px;border-radius:3px;font-weight:700;
+  background:var(--greenbg);color:var(--green);border:1px solid var(--greenline)}
+.lrfeat span.no{background:var(--redbg);color:var(--red);border-color:var(--redline)}
+.lrnote{font-size:12.5px;color:var(--ink2);margin-top:12px;padding:10px 12px;border-radius:3px;
+  background:var(--card2);border-left:3px solid rgba(214,142,170,.6)}
+.lrconf{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;letter-spacing:.06em;
+  padding:3px 8px;border-radius:3px;margin-top:12px}
+.lrconf.ok{background:var(--greenbg);color:var(--green);border:1px solid var(--greenline)}
+.lrconf.vf{background:var(--goldbg);color:var(--gold);border:1px solid var(--goldline)}
+.lracts{display:flex;gap:6px;flex-wrap:wrap;margin-top:13px}
+
 /* ---------- NAV + TOAST ---------- */
 nav{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:7px 8px calc(7px + var(--safe-b));
   background:rgba(15,17,21,.9);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);
@@ -347,6 +518,7 @@ footer{text-align:center;font-size:10.5px;color:var(--faint);padding:34px 0 12px
       <div class="caret">▶</div>
     </summary>
     <div class="day-body">
+      <div class="rmap" data-m="d1"></div>
       <div class="route" data-r="d1"></div>
       <ul class="tl">
         <li class="must">
@@ -419,11 +591,12 @@ footer{text-align:center;font-size:10.5px;color:var(--faint);padding:34px 0 12px
       <div class="daymeta">
         <div class="d1">Day 2 · 12月14日 周一</div>
         <div class="d2">大都会博物馆 · 整天</div>
-        <div class="d3">MET 全天，7 个必看展厅</div>
+        <div class="d3">MET 全天，11 个必看点</div>
       </div>
       <div class="caret">▶</div>
     </summary>
     <div class="day-body">
+      <div class="rmap" data-m="d2"></div>
       <div class="route" data-r="d2"></div>
       <div class="place" data-p="met"></div>
 
@@ -448,7 +621,8 @@ footer{text-align:center;font-size:10.5px;color:var(--faint);padding:34px 0 12px
         <li><div class="t">09:00</div><div class="n">酒店早餐<small>Element 含早餐</small></div>
           <div class="desc">慢慢吃，宝宝喂完奶再出门。</div></li>
         <li class="must"><div class="t">10:00 – 12:15</div><div class="n">MET 上半场</div>
-          <div class="desc">开门就进，<b>只有 2 小时 15 分钟</b>（12:30 有订位）。顺序建议：大厅 → 埃及厅 Temple of Dendur → 希腊罗马雕塑院 → 上二楼欧洲绘画。入口处先寄大衣。</div>
+          <div class="desc">开门就进，<b>只有 2 小时 15 分钟</b>（12:30 有订位）。顺序：大厅 → 埃及厅 Temple of Dendur → 美国厅 Engelhard Court → 盔甲厅 → 上二楼亚洲艺术 Astor 中式庭院。入口处先寄大衣。路上顺带看：中庭的银行立面 + 蒂法尼彩玻璃、二楼 760 厅的《华盛顿横渡特拉华河》。</div>
+          <div class="rmap" data-m="met_am"></div>
           <div class="tags"><span class="tag must">必看</span><span class="tag baby">推车可进馆</span></div></li>
         <li class="must"><div class="t">12:30 PM</div><div class="n">午餐 · Tri Dim Shanghai<small>1378 3rd Ave · 已订位</small></div>
           <div class="desc"><b>12:15 前一定要离开 MET</b>——从馆里沿 82 街往东走到第三大道要 10 分钟，别迟到。宝宝可以在推车里睡这一觉。出馆前跟工作人员确认当天再入馆方式（MET 门票当天有效）。</div>
@@ -458,7 +632,8 @@ footer{text-align:center;font-size:10.5px;color:var(--faint);padding:34px 0 12px
           <div class="desc">如果天气太差或不想出馆，就在馆内吃：不用穿脱大衣、不用重新安检，有高脚椅。</div>
           <div class="tags"><span class="tag opt">备选</span></div></li>
         <li class="must"><div class="t">14:00 – 16:30</div><div class="n">MET 下半场</div>
-          <div class="desc">美国厅 Engelhard Court → 亚洲艺术 Astor 中式庭院 → 盔甲厅。节奏放慢，累了就在展厅长椅坐。</div>
+          <div class="desc">希腊罗马雕塑院 → 上二楼欧洲绘画 600–644（伦勃朗、维米尔、卡拉瓦乔）。节奏放慢，累了就在展厅长椅坐。还有劲就同一层继续往西，19 世纪厅 800–830 有梵高《戴草帽的自画像》和莫奈。</div>
+          <div class="rmap" data-m="met_pm"></div>
           <div class="tags"><span class="tag must">必看</span></div></li>
         <li><div class="t">16:30 – 17:00</div><div class="n">打车回酒店<small>5:30 有订位，别拖</small></div>
           <div class="desc">出馆天已黑。沿第五大道走一小段看街景，然后直接打车回酒店（约 15–20 分钟）。</div>
@@ -484,6 +659,7 @@ footer{text-align:center;font-size:10.5px;color:var(--faint);padding:34px 0 12px
       <div class="caret">▶</div>
     </summary>
     <div class="day-body">
+      <div class="rmap" data-m="d3"></div>
       <div class="route" data-r="d3a"></div>
       <div class="place" data-p="amnh"></div>
 
@@ -524,6 +700,7 @@ footer{text-align:center;font-size:10.5px;color:var(--faint);padding:34px 0 12px
 
       <div class="route" data-r="d3b"></div>
       <div class="gal" data-g="cp"></div>
+      <div class="route" data-r="d3c"></div>
 
       <ul class="tl">
         <li><div class="t">16:15 – 16:45</div><div class="n">72 街出口打车回酒店<small>日落约 16:30，公园天黑后又冷又暗</small></div>
@@ -547,27 +724,28 @@ footer{text-align:center;font-size:10.5px;color:var(--faint);padding:34px 0 12px
       <div class="daynum"><b>16</b><i>WED</i></div>
       <div class="daymeta">
         <div class="d1">Day 4 · 12月16日 周三 <span class="pill">重点日</span></div>
-        <div class="d2">格林威治村 + 中城圣诞</div>
-        <div class="d3">NYU · 午餐二选一 · Friends 公寓 · 洛克菲勒 · 时代广场 · 晚餐 · 第五大道</div>
+        <div class="d2">格林威治村 + 唐人街 + 中城圣诞</div>
+        <div class="d3">NYU · 午餐二选一 · 唐人街 · 洛克菲勒 · 时代广场 · 晚餐 · 第五大道</div>
       </div>
       <div class="caret">▶</div>
     </summary>
     <div class="day-body">
+      <div class="rmap" data-m="d4"></div>
 
       <details class="acc" data-k="a:village">
         <summary>
           <span class="sicon">♿</span>
-          <span class="stxt"><b>无障碍交通 · 酒店 ⇄ 格林威治村</b><span>A/C/E 一趟直达 W 4 St，往返同线约 10 分钟</span></span>
+          <span class="stxt"><b>无障碍交通 · 酒店 → 村里 → 唐人街</b><span>A/C/E 直达 W 4 St；村里到唐人街步行 18–25 分钟</span></span>
           <span class="sx"><span class="lb"></span><span class="ar">⌄</span></span>
         </summary>
         <div class="accbody">
-        <div class="step"><i>🥇</i><span><b><span class="ln ace">A</span><span class="ln ace">C</span><span class="ln ace">E</span> 一趟直达，往返同线，约 10 分钟。</b></span></div>
+        <div class="step"><i>🥇</i><span><b>去程 <span class="ln ace">A</span><span class="ln ace">C</span><span class="ln ace">E</span> 一趟直达，约 10 分钟。</b></span></div>
         <div class="step"><i>1</i><span>酒店走 3 分钟 → <b>42 St–Port Authority</b> <span class="wheel">♿</span></span></div>
         <div class="step"><i>2</i><span>坐 <span class="ln ace">A</span><span class="ln ace">C</span><span class="ln ace">E</span> 南下 → <b>W 4 St–Washington Square</b> <span class="wheel">♿ 有电梯</span>，出站就是华盛顿广场公园西北角</span></div>
-        <div class="step"><i>3</i><span>回程在同一站坐 <span class="ln ace">A</span><span class="ln ace">C</span><span class="ln ace">E</span> 北上回 42 St，再走 3 分钟到酒店</span></div>
-        <div class="step"><i>⚠️</i><span>别用 <b>Christopher St–Sheridan Sq</b> <span class="nowheel">无电梯</span>（<span class="ln n123">1</span> 线），虽然离 90 Bedford 更近，但只有楼梯。</span></div>
-        <div class="step"><i>🚶</i><span><b>选云之南：</b>公园 → 16 W 8th St 约 3 分钟 → 90 Bedford 约 12 分钟 → 回 W 4 St 站约 8 分钟</span></div>
-        <div class="step"><i>🚶</i><span><b>选 Chow House：</b>公园 → 181 Bleecker St 约 5 分钟 → 90 Bedford 约 10 分钟 → 回 W 4 St 站约 8 分钟（略短）</span></div>
+        <div class="step"><i>🚶</i><span><b>村里 → 唐人街建议走路</b>（全平路，不用找电梯）：<br>选云之南 16 W 8th St → Mott St 约 <b>25 分钟</b>；选 Chow House 181 Bleecker St → Mott St 约 <b>18 分钟</b>（更顺路）。沿 Bleecker → Lafayette → Canal 一路南下。</span></div>
+        <div class="step"><i>🚇</i><span><b>不想走就坐地铁：</b>W 4 St <span class="wheel">♿</span> → <span class="ln bdfm">B</span><span class="ln bdfm">D</span><span class="ln bdfm">F</span><span class="ln bdfm">M</span> 一站到 <b>Broadway–Lafayette St</b> <span class="wheel">♿ 有电梯</span>，出站往南走 8 分钟进唐人街</span></div>
+        <div class="step"><i>⚠️</i><span><b>唐人街只有一个带电梯的车站：Canal St <span class="ln n456">6</span></b> <span class="wheel">♿</span>（Canal &amp; Lafayette）。Canal St 的 <span class="ln nqrw">N</span><span class="ln nqrw">Q</span><span class="ln nqrw">R</span><span class="ln nqrw">W</span>、<span class="ln ace">A</span><span class="ln ace">C</span><span class="ln ace">E</span>、<span class="ln n123">1</span>、J/Z 以及 <b>Grand St</b> <span class="ln bdfm">B</span><span class="ln bdfm">D</span> 全部 <span class="nowheel">无电梯</span>——推车别走这些站。</span></div>
+        <div class="step"><i>✅</i><span>以上电梯状态来自 MTA 官方车站数据（ADA 字段），出门当天再查一次是否临时维修。</span></div>
         </div>
       </details>
 
@@ -581,46 +759,51 @@ footer{text-align:center;font-size:10.5px;color:var(--faint);padding:34px 0 12px
           <div class="place" data-p="wsp"></div>
           <div class="tags"><span class="tag must">必看</span></div></li>
         <li class="must"><div class="t">11:40 – 12:50</div><div class="n">午餐 · 二选一 🍜<small>两家都在村里，当天看心情和排队情况决定</small></div>
-          <div class="desc"><b>都不提前订位，直接 walk-in</b> —— 所以要早去：11:40 前到基本不用等，12:15 之后午市排队会明显变长。<b>A 在公园北边、B 在公园南边</b>，B 更顺路去 90 Bedford。</div>
+          <div class="desc"><b>都不提前订位，直接 walk-in</b> —— 所以要早去：11:40 前到基本不用等，12:15 之后午市排队会明显变长。<b>A 在公园北边、B 在公园南边</b>，<b>选 B 去唐人街少走 7 分钟</b>。</div>
           <div class="pa2">🅰️ 云南米线</div>
           <div class="place" data-p="minetta"></div>
           <div class="pa2">🅱️ 川菜</div>
           <div class="place" data-p="chowhouse"></div>
           <div class="tags"><span class="tag eat">午餐</span><span class="tag opt">二选一 · walk-in</span></div></li>
-        <li class="must"><div class="t">13:00 – 13:40</div><div class="n">Friends 公寓外景<small>饭后步行 12 分钟</small></div>
-          <div class="desc">只能看外观，是私人民宅，别进楼道、别大声。街区本身很美，顺路慢慢走过去。</div>
-          <div class="place" data-p="friends"></div>
-          <div class="tags"><span class="tag must">必看</span></div></li>
-        <li><div class="t">14:00 – 15:30</div><div class="n">回酒店休息 / 宝宝午睡<small>关键缓冲段，别省</small></div>
-          <div class="desc">A/C/E 直达只要 10 分钟。中城晚上强度高，这一觉决定晚上宝宝的状态。</div>
-          <div class="tags"><span class="tag baby">必须休息</span></div></li>
+        <li class="must"><div class="t">13:00 – 13:25</div><div class="n">村里步行去唐人街<small>18–25 分钟，全平路</small></div>
+          <div class="desc">沿 Bleecker St → Lafayette St → Canal St 一路往南，推车好走。从 Chow House 约 18 分钟，从云之南约 25 分钟。走不动就 W 4 St <span class="wheel">♿</span> 坐 B/D/F/M 一站到 Broadway–Lafayette <span class="wheel">♿</span>，再走 8 分钟。</div>
+          <div class="tags"><span class="tag baby">推车平路</span></div></li>
+        <li class="must"><div class="t">13:25 – 15:30</div><div class="n">曼哈顿唐人街<small>Mott St / Canal St 一带 · 今天的休息窗口</small></div>
+          <div class="desc"><b>今天不回酒店了</b>，所以这 2 小时就是全天唯一的缓冲段：找家茶餐厅或点心店坐下来，宝宝在推车里补一觉，顺便喂奶换尿布。可以逛 Mott St、买点心面包带着路上吃。<br><b>推车提示：</b>Mott / Pell / Doyers 这几条老街人行道窄、常有卸货，推车尽量走 Canal 或 Centre St 这种宽路。</div>
+          <div class="place" data-p="chinatown"></div>
+          <div class="tags"><span class="tag must">新增</span><span class="tag baby">宝宝午睡</span><span class="tag eat">点心</span></div></li>
       </ul>
 
       <details class="acc" data-k="a:midtown">
         <summary>
           <span class="sicon">♿</span>
-          <span class="stxt"><b>无障碍交通 · 酒店 → 洛克菲勒中心</b><span>步行 15 分钟全平路（晚高峰比地铁快）</span></span>
+          <span class="stxt"><b>无障碍交通 · 唐人街 → 洛克菲勒中心</b><span>首选打车 20–25 分钟；地铁需一次换乘，全程有电梯</span></span>
           <span class="sx"><span class="lb"></span><span class="ar">⌄</span></span>
         </summary>
         <div class="accbody">
-        <div class="step"><i>🚶</i><span><b>首选步行：</b>约 15 分钟全平路（W 39th St → 向东到 6th Ave → 北上到 49 St）。晚高峰路上比地铁快。</span></div>
-        <div class="step"><i>🚇</i><span><b>地铁：</b>Times Sq–42 St <span class="wheel">♿</span> → <span class="ln bdfm">B</span><span class="ln bdfm">D</span><span class="ln bdfm">F</span><span class="ln bdfm">M</span> 到 <b>47–50 Sts–Rockefeller Ctr</b> <span class="wheel">♿ 有电梯</span>，出站直接在圣诞树地下层</span></div>
-        <div class="step"><i>🚶</i><span>洛克菲勒 → 时代广场（12 分钟）→ 川山甲 353 W 46th St（5 分钟）→ 折回 Saks / 第五大道（约 14 分钟）→ 酒店（15 分钟，或从 47–50 Sts <span class="wheel">♿</span> 坐一站）</span></div>
-        <div class="step"><i>💡</i><span>餐厅离酒店只有 10 分钟步行——如果宝宝饭后撑不住，可以一两个人先送回酒店，其余人去逛第五大道。</span></div>
+        <div class="step"><i>🚕</i><span><b>首选：15:30 在唐人街打车，20–25 分钟到洛克菲勒，约 $25–35。</b>四人加推车选 Uber/Lyft <b>XL</b>。这段是今天唯一的长距离移动，又正好卡在下午高峰前，打车最省力。</span></div>
+        <div class="step"><i>🚇</i><span><b>地铁（全程有电梯，一次换乘）：</b><b>Canal St</b> <span class="ln n456">6</span> <span class="wheel">♿</span>（Canal &amp; Lafayette）→ 北上 2 站到 <b>Bleecker St</b> <span class="wheel">♿</span> → 站内换 <b>Broadway–Lafayette St</b> <span class="ln bdfm">B</span><span class="ln bdfm">D</span><span class="ln bdfm">F</span><span class="ln bdfm">M</span> <span class="wheel">♿</span> → 北上到 <b>47–50 Sts–Rockefeller Ctr</b> <span class="wheel">♿</span>，出站直接在圣诞树地下层</span></div>
+        <div class="step"><i>⚠️</i><span>唐人街<b>只有 Canal St <span class="ln n456">6</span> 有电梯</b>。千万别去 Grand St <span class="ln bdfm">B</span><span class="ln bdfm">D</span> 或 Canal St 的 N/Q/R/W、A/C/E、1、J/Z —— 全部只有楼梯。</span></div>
+        <div class="step"><i>🚶</i><span>到了中城全程步行：洛克菲勒 → 时代广场（12 分钟）→ 川山甲 353 W 46th St（5 分钟）→ 折回 Saks / 第五大道（约 14 分钟）→ <b>最后走回酒店（约 15 分钟）</b></span></div>
+        <div class="step"><i>💡</i><span>今天<b>不回酒店中转</b>，所以行李和推车配件要在早上就带齐。餐厅离酒店只有 10 分钟步行——宝宝饭后撑不住，可以一两个人先把宝宝送回酒店，其余人去逛第五大道。</span></div>
         <div class="step"><i>💡</i><span>Saks 就在洛克菲勒圣诞树<b>马路对面</b>，所以饭后折回时可以顺便再看一次亮灯的圣诞树。</span></div>
         </div>
       </details>
 
       <div class="route" data-r="d4b"></div>
+      <div class="route" data-r="d4c"></div>
       <div class="gal" data-g="midtown"></div>
 
       <ul class="tl">
+        <li class="must"><div class="t">15:30</div><div class="n">唐人街出发去中城<small>打车 20–25 分钟</small></div>
+          <div class="desc"><b>15:30 必须上车</b>——这样 16:00 前能到洛克菲勒，赶上天刚黑灯刚亮的最好时段。不打车就走 Canal St <span class="wheel">♿</span> 坐 6 号线（见上面的无障碍方案）。</div>
+          <div class="tags"><span class="tag must">别拖</span></div></li>
         <li class="must"><div class="t">16:00 – 17:00</div><div class="n">Rockefeller Center 圣诞树</div>
           <div class="desc">天刚黑、灯刚亮，是最好的时段，也比 19:00 后人少很多。想上 Top of the Rock 要单独买票并预约时段。</div>
           <div class="place" data-p="rock"></div>
           <div class="tags"><span class="tag must">必看</span></div></li>
         <li><div class="t">17:00 – 17:45</div><div class="n">Times Square</div>
-          <div class="desc">人非常多，推车要紧跟。看一眼大屏幕就够。酒店就在时代广场西侧，随时可以撤。</div>
+          <div class="desc">人非常多，推车要紧跟。看一眼大屏幕就够。酒店就在时代广场西侧，<b>今天第一次离酒店这么近</b>——如果有人撑不住了，这里可以先撤回去。</div>
           <div class="place" data-p="times"></div>
           <div class="tags"><span class="tag must">必看</span><span class="tag baby">人多注意</span></div></li>
         <li><div class="t">18:00 – 19:30</div><div class="n">川山甲 时代广场店 晚餐<small>353 W 46th St · Restaurant Row</small></div>
@@ -633,7 +816,8 @@ footer{text-align:center;font-size:10.5px;color:var(--faint);padding:34px 0 12px
           <div class="tags"><span class="tag must">必看</span><span class="tag baby">晚了就撤</span></div></li>
       </ul>
       <div class="note">注意：这个顺序吃完饭要往东折回第五大道（约 12 分钟步行）。好处是饭后灯光更亮、圣诞树也能再看一次；如果宝宝撑不住，可以让一两个人送宝宝回酒店，其余人去逛。</div>
-      <div class="note">今天强度最高。云之南不订位，所以上午那段有弹性 —— 如果想多逛公园，午餐推到 12:30 也行，只是可能要等 20–30 分钟。如果大家都累了，第一个可砍的是时代广场（酒店就在旁边，哪天晚上顺路都能补），其次是饭后的第五大道那一段。</div>
+      <div class="note">⚠️ 今天改成<b>不回酒店中转</b>，从 10:00 出门到 20:45 看完 Saks，全程在外面约 11 小时，是五天里最硬的一天。两个后果要提前认：① 宝宝的午睡只能在唐人街的推车里完成，所以唐人街那 2 小时别压缩、一定要找地方坐下来；② 奶粉、尿布、保温壶、换洗衣物早上必须一次带足，中途没有补货机会。<b>如果嫌太长，最该砍的是时代广场</b>（酒店就在旁边，其他晚上随时能补），其次是饭后的第五大道那一段。</div>
+      <div class="note">云之南和 Chow House 都不订位，所以上午那段有弹性 —— 想多逛公园，午餐推到 12:30 也行，只是可能要等 20–30 分钟，唐人街的时间就要相应压短。<b>选 Chow House（181 Bleecker）去唐人街少走 7 分钟</b>，带宝宝建议选它。</div>
     </div>
   </details>
 
@@ -649,6 +833,7 @@ footer{text-align:center;font-size:10.5px;color:var(--faint);padding:34px 0 12px
       <div class="caret">▶</div>
     </summary>
     <div class="day-body">
+      <div class="rmap" data-m="d5"></div>
       <div class="route" data-r="d5"></div>
       <ul class="tl">
         <li><div class="t">08:30</div><div class="n">酒店早餐 + 收拾行李</div>
@@ -668,13 +853,6 @@ footer{text-align:center;font-size:10.5px;color:var(--faint);padding:34px 0 12px
       </ul>
     </div>
   </details>
-</section>
-
-<!-- =============== 路线总表 =============== -->
-<section id="places">
-  <div class="sec-head"><h2>全部路线</h2><span>Routes · One Map Each</span></div>
-  <div class="note" style="margin:0 0 14px">每条路线点一下就在 Google 地图里打开，所有停靠点已按顺序排好。只需要复制起点和终点地址。</div>
-  <div id="allplaces"></div>
 </section>
 
 <!-- =============== 美食 =============== -->
@@ -764,6 +942,7 @@ footer{text-align:center;font-size:10.5px;color:var(--faint);padding:34px 0 12px
     <div class="kv"><b>AMNH</b><span>🚇 <span class="ln ace">C</span> <b>一趟直达</b> 81 St <span class="wheel">♿</span>，<b>室内通道直通博物馆</b>（最推荐，别坐 A 快车）</span></div>
     <div class="kv"><b>中央公园</b><span>🚶 从博物馆走到 81 St 公园入口 2 分钟，园内全平路，72 St 出口</span></div>
     <div class="kv"><b>NYU / 村</b><span>🚇 <span class="ln ace">A</span><span class="ln ace">C</span><span class="ln ace">E</span> <b>一趟直达</b> W 4 St <span class="wheel">♿</span>，往返同线</span></div>
+    <div class="kv"><b>唐人街</b><span>🚶 村里步行 18–25 分钟全平路｜🚇 唐人街<b>只有 Canal St <span class="ln n456">6</span></b> <span class="wheel">♿</span> 有电梯；去中城首选打车 20–25 分钟</span></div>
     <div class="kv"><b>洛克菲勒</b><span>🚶 步行 15 分钟（推荐）｜🚇 <span class="ln bdfm">B</span><span class="ln bdfm">D</span><span class="ln bdfm">F</span><span class="ln bdfm">M</span> 到 47–50 Sts <span class="wheel">♿</span></span></div>
     <div class="kv"><b>时代广场</b><span>🚶 酒店步行 5–7 分钟</span></div>
   </div>
@@ -771,7 +950,7 @@ footer{text-align:center;font-size:10.5px;color:var(--faint);padding:34px 0 12px
   <div class="box">
     <h4>要避开的车站</h4>
     <div class="kv"><b>77 St</b><span><span class="nowheel">无电梯</span> <span class="ln n456">6</span> — 离 MET 近但只有楼梯，坐到 86 St</span></div>
-    <div class="kv"><b>Christopher St</b><span><span class="nowheel">无电梯</span> <span class="ln n123">1</span> — 离 90 Bedford 近但只有楼梯，走 W 4 St</span></div>
+    <div class="kv"><b>Canal St 多数线</b><span><span class="nowheel">无电梯</span> <span class="ln nqrw">N</span><span class="ln nqrw">Q</span><span class="ln nqrw">R</span><span class="ln nqrw">W</span> <span class="ln ace">A</span><span class="ln ace">C</span><span class="ln ace">E</span> <span class="ln n123">1</span> J/Z 以及 Grand St <span class="ln bdfm">B</span><span class="ln bdfm">D</span> — 唐人街<b>只有 Canal St <span class="ln n456">6</span></b> <span class="wheel">♿</span> 有电梯</span></div>
     <div class="kv"><b>5 Av/59 St</b><span><span class="nowheel">无电梯</span> <span class="ln nqrw">N</span><span class="ln nqrw">R</span><span class="ln nqrw">W</span> — 第五大道逛街别从这站进出</span></div>
   </div>
 
@@ -825,11 +1004,9 @@ footer{text-align:center;font-size:10.5px;color:var(--faint);padding:34px 0 12px
   </div>
 
   <div class="box">
-    <h4>换尿布 &amp; 喂奶点</h4>
-    <div class="kv"><b>MET</b><span>多处洗手间有换台，Great Hall 和地下餐饮区都有，另有 nursing room</span></div>
-    <div class="kv"><b>AMNH</b><span>有专门 nursing room 和换台，一楼服务台可问</span></div>
-    <div class="kv"><b>中城</b><span>洛克菲勒中心地下商场、Bryant Park 公共洗手间（评价很高，离酒店近）</span></div>
-    <div class="kv"><b>村里</b><span>餐厅洗手间空间小，建议出门前在酒店先换好</span></div>
+    <h4>🤱 哺乳室 &amp; 换尿布点 · 点图标看详情</h4>
+    <div class="lrgrid" id="lrall"></div>
+    <div class="note">每个地点都标了「官方确认」或「需到场确认」。标成需确认的，建议到场先问服务台，或用卡片里的电话提前问一句。纽约州法律允许在任何公共场所哺乳，不需要躲进洗手间。</div>
   </div>
 </section>
 
@@ -842,13 +1019,14 @@ footer{text-align:center;font-size:10.5px;color:var(--faint);padding:34px 0 12px
 
 <nav>
   <a href="#days" data-s="days" class="on"><i>🗓️</i>行程</a>
-  <a href="#places" data-s="places"><i>🗺️</i>路线</a>
   <a href="#food" data-s="food"><i>🍽️</i>美食</a>
   <a href="#trans" data-s="trans"><i>♿</i>交通</a>
   <a href="#todo" data-s="todo"><i>✅</i>待办</a>
 </nav>
 <div id="toast"></div>
 
+<script src="maps/routes.js"></script>
+<script src="maps/met.js"></script>
 <script>
 /* ============ 地点数据 ============ */
 var P = {
@@ -878,8 +1056,10 @@ var P = {
     addr:"W 72nd St & Central Park West, New York, NY 10023", tip:"推车路线终点，出来即可打车"},
   wsp:{cn:"华盛顿广场公园 · 纽约大学", en:"Washington Square Park / NYU",
     addr:"Washington Square, New York, NY 10012", tip:"Day 4 起点 · W 4 St 地铁站（有电梯）出站即到"},
-  friends:{cn:"《老友记》公寓外景", en:"Friends Apartment Building",
-    addr:"90 Bedford St, New York, NY 10014", tip:"私人民宅，只看外观，请勿进入或喧哗"},
+  chinatown:{cn:"曼哈顿唐人街", en:"Manhattan Chinatown · Mott St / Canal St",
+    addr:"65 Mott St, New York, NY 10013", tip:"Day 4 下午 13:25–15:30 · 从村里步行 18–25 分钟 · 今天的休息窗口",
+    links:[["🚇 带电梯的车站","https://www.mta.info/accessibility"],
+           ["🍜 附近点心店","https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("dim sum Mott Street Chinatown New York")]]},
   minetta:{cn:"云之南 South of the Clouds", en:"South of the Clouds (Greenwich Village)",
     addr:"16 W 8th St, New York, NY 10011", tip:"Day 4 午餐 · 云南米线 · 不订位，直接走进去", tel:"+12128889653",
     walkin:"不订位 · 直接 walk-in · 建议 11:40 前到，避开午市排队",
@@ -887,7 +1067,7 @@ var P = {
            ["📋 菜单","https://www.southofthecloudsnyc.com/menu"],
            ["📍 分店","https://www.southofthecloudsnyc.com/locations"]]},
   chowhouse:{cn:"Chow House 川菜", en:"Chow House NYC",
-    addr:"181 Bleecker St, New York, NY 10012", tip:"Day 4 午餐备选 · 公园往南 5 分钟，更顺路去 90 Bedford", tel:"+12128371021",
+    addr:"181 Bleecker St, New York, NY 10012", tip:"Day 4 午餐备选 · 公园往南 5 分钟，去唐人街少走 7 分钟", tel:"+12128371021",
     walkin:"二选一的另一个 · 这家可以订位（官网有预订页）",
     links:[["🌐 官网","https://www.chowhousenyc.com/"],
            ["📋 菜单","https://www.chowhousenyc.com/menu"],
@@ -930,24 +1110,158 @@ var P = {
     addr:"9th Ave & W 42nd St, New York, NY 10036", tip:"酒店步行 5–10 分钟，餐厅最密集的保底选择"}
 };
 
+/* ============ 哺乳室 / 换尿布 数据 ============ */
+/* conf: "ok" = 官方信息或几乎确定 ｜ "vf" = 需到场或打电话确认 */
+var LR = {
+  hotel:{icon:"🏨", name:"酒店房间 · 最可靠的哺乳点", sub:"Element New York Times Square West",
+    loc:"311 W 39th St · 自己的房间（全程大本营）",
+    hours:"24 小时",
+    feat:["完全私密","小厨房可洗奶瓶","微波炉热奶","冰箱可存奶","房内换尿布最方便"],
+    note:"这是全程最可靠的方案，行程里每天中午都安排回酒店一次就是为了这个。Element 房间自带小厨房和冰箱，出门前把奶挤好存冰箱，比在外面找哺乳室省事得多。",
+    conf:"ok", confTxt:"Element 品牌标配小厨房，入住时确认一次"},
+
+  met:{icon:"🏛️", name:"大都会博物馆 MET", sub:"1000 5th Ave · Day 2 全天",
+    loc:"哺乳室在 <b>Uris Center for Education</b>（81 街入口进来的教育中心层）；Great Hall 咨询台可以直接问「nursing room」",
+    hours:"随馆开放（约 10:00–17:00，当天以官网为准）",
+    feat:["专用哺乳室","多处洗手间有换尿布台","Great Hall 层 / 地下 The Eatery 最好找","餐厅可请店员帮忙热奶","推车可全程进馆"],
+    note:"实操：带推车和宝宝走 <b>W 81st St 那个入口</b>（无障碍入口），进门就离教育中心和哺乳室最近，不用从第五大道正门爬台阶。MET 面积极大，建议上半场一开始就先把哺乳室位置问清楚、记在手机里。",
+    conf:"vf", confTxt:"哺乳室具体楼层偶有调整，进馆时先问咨询台",
+    tel:"+12125357710",
+    links:[["🌐 无障碍 / 家庭设施","https://www.metmuseum.org/plan-your-visit/accessibility"],
+           ["🗺️ 馆内地图","https://maps.metmuseum.org/"]]},
+
+  amnh:{icon:"🦕", name:"自然历史博物馆 AMNH", sub:"200 Central Park West · Day 3 上午",
+    loc:"有专门哺乳室；一楼 Roosevelt Rotunda 服务台和地下层（地铁通道进来的那层）服务台都能指引。<b>Gilder Center 新馆</b>的洗手间最新、最宽敞",
+    hours:"随馆开放（约 10:00–17:30）",
+    feat:["专用哺乳室","各层家庭洗手间有换尿布台","蓝鲸厅是最佳喂奶角","推车友好"],
+    note:"从 81 St 地铁站通道进来会先到<b>地下层</b>，服务台就在那儿——先问一句哺乳室在哪层，再上一楼看重龙。<br><br>即使不进哺乳室，<b>Milstein 蓝鲸海洋生物厅</b>是全馆最好的喂奶点：光线昏暗柔和、空间大、安静、有长椅，6 个月宝宝在那儿最容易安静下来。",
+    conf:"vf", confTxt:"哺乳室位置按当天展厅安排，服务台确认",
+    tel:"+12127695100",
+    links:[["🌐 无障碍 / 家庭设施","https://www.amnh.org/plan-your-visit/accessibility"],
+           ["👶 带小孩参观","https://www.amnh.org/plan-your-visit/families"]]},
+
+  cpark81:{icon:"🌳", name:"中央公园", sub:"81 街入口 → 72 街出口 · Day 3 下午",
+    loc:"园内<b>没有</b>哺乳室。洗手间分布稀疏，推车路线上最近的是 72 街 Bethesda 平台附近 和 Delacorte Theater（79 街横道）一带",
+    hours:"园内洗手间冬季部分关闭，约 8:00–日落",
+    feat:["部分洗手间有换尿布台","长椅多，天气好可坐着喂"],
+    noFeat:["无哺乳室","冬天洗手间可能临时关闭"],
+    note:"策略：<b>出博物馆前先在馆内哺乳室喂一次</b>，公园这 2 km 只做换尿布应急。12 月日落约 16:30，园内天黑后又冷又暗，别指望在公园里从容喂奶。实在需要就打车回酒店（72 街出口打车很方便）。",
+    conf:"vf", confTxt:"园内洗手间冬季开放情况当天查",
+    links:[["🌐 园内设施地图","https://www.centralparknyc.org/map"]]},
+
+  wsp:{icon:"🎓", name:"格林威治村 / NYU", sub:"Washington Square Park · Day 4 上午",
+    loc:"公园内有公共洗手间（西南角，带换尿布台）。NYU Kimmel / Bobst 的哺乳室<b>只限校内师生</b>，游客用不了",
+    hours:"公园洗手间约 8:00–日落",
+    feat:["公园洗手间有换尿布台"],
+    noFeat:["无对外开放哺乳室","村里餐厅洗手间都很小"],
+    note:"<b>12/16 改成不回酒店了</b>，所以别把哺乳都押在回程上。做法：出门前在酒店喂一次 → 村里只做换尿布 → 到唐人街坐下来喂（见「曼哈顿唐人街」那张卡）。",
+    conf:"vf", confTxt:"公园洗手间冬季开放时间当天查"},
+
+  chinatown:{icon:"🏮", name:"曼哈顿唐人街", sub:"Mott St / Canal St · Day 4 下午 2 小时",
+    loc:"没有正式哺乳室。可用的是：<b>Columbus Park</b>（Mulberry &amp; Bayard，公园公共洗手间，有换台）、Canal St 一带的大型超市/商场洗手间，以及坐下来点单的茶餐厅、点心店",
+    hours:"公园洗手间约 8:00–日落；店铺多营业到 20:00 后",
+    feat:["餐厅坐下来点单最实际","Columbus Park 公共洗手间","室内暖和，店多"],
+    noFeat:["无专用哺乳室","老街洗手间普遍窄小"],
+    note:"这是 12/16 唯一的休息窗口，<b>所以这一站要按「吃饭 + 喂奶 + 换尿布 + 宝宝补觉」来安排，不是单纯逛街</b>。<br><br>实操：进店先点单坐下来（找靠墙或角落位），用哺乳巾在座位上喂 —— 纽约州法律允许在任何公共场所哺乳。换尿布优先用 Columbus Park 的公共洗手间，比老街店铺的单间宽敞。",
+    conf:"vf", confTxt:"公园洗手间与店铺条件需到场确认"},
+
+  rock:{icon:"🎄", name:"洛克菲勒中心", sub:"45 Rockefeller Plaza · Day 4 傍晚",
+    loc:"地下 <b>Concourse</b> 商场层洗手间有换尿布台；<b>没有</b>独立哺乳室",
+    hours:"商场层约 7:00–24:00",
+    feat:["地下商场层有换尿布台","室内暖和，可避风雪"],
+    noFeat:["无专用哺乳室"],
+    note:"12/16 不回酒店中转，所以看完圣诞树要喂奶，三个选择按推荐顺序：<br>① <b>走回酒店</b>（15 分钟全平路，最舒服）<br>② <b>Bryant Park 公共洗手间</b>（42 St & 6th Ave，全美最有名的公园洗手间之一，干净、有换台、有暖气，离洛克菲勒 8 分钟、离酒店 6 分钟）<br>③ 对面 Saks 楼里（见 Saks 卡片）",
+    conf:"vf", confTxt:"换台位置以当天商场层指示为准",
+    links:[["🌐 洛克菲勒访客信息","https://www.rockefellercenter.com/plan-your-visit/"],
+           ["🚻 Bryant Park 洗手间","https://bryantpark.org/plan-your-visit"]]},
+
+  saks:{icon:"✨", name:"Saks 第五大道", sub:"611 5th Ave · Day 4 压轴",
+    loc:"百货楼内有家庭洗手间 / 可坐着哺乳的休息区，童装与家居楼层（约 7–8 层）条件最好。进门问 concierge「family restroom / nursing room」",
+    hours:"约 11:00–20:00（节日期间可能延长，去之前查一次）",
+    feat:["室内暖和有沙发","家庭洗手间","换尿布台"],
+    note:"灯光秀是在<b>街上</b>看的，12 月晚上 19:45 零下风很大。安排：先进 Saks 楼里喂奶换尿布暖和一下，再出来看灯光秀（每约 10 分钟一轮，不怕错过）。<br><br>⚠️ 如果 20:00 后百货关门了，就直接往西走 12 分钟回酒店。",
+    conf:"vf", confTxt:"楼层和开放时间需现场或电话确认",
+    tel:"+12127534000",
+    links:[["🌐 Saks 第五大道旗舰店","https://www.saksfifthavenue.com/locations/new-york-fifth-avenue"]]},
+
+  times:{icon:"🔆", name:"时代广场", sub:"Day 4 傍晚 · 酒店步行 5–7 分钟",
+    loc:"广场上<b>没有任何</b>公共洗手间或哺乳室",
+    hours:"—",
+    feat:["离酒店只有 5–7 分钟"],
+    noFeat:["无公共洗手间","无哺乳室","人极多，推车难挪"],
+    note:"时代广场别指望现场解决。两个办法：<br>① <b>走回酒店</b>（5–7 分钟，最推荐 —— 这也是把酒店订在这里的好处）<br>② 进 <b>Marriott Marquis</b>（1535 Broadway）大堂层洗手间，或 TKTS 旁的大型连锁店<br><br>所以行程把时代广场排在晚餐前只停 45 分钟，就是因为这里不适合久留。",
+    conf:"ok", confTxt:"时代广场无公共洗手间是确定的"},
+
+  emei:{icon:"🍜", name:"费城唐人街（Day 1 午餐）", sub:"EMei · 915 Arch St",
+    loc:"餐厅自己的洗手间很小，没有换台。步行 5 分钟的 <b>Reading Terminal Market</b>（51 N 12th St）有家庭洗手间和换尿布台；对面宾州会展中心楼内条件也更好",
+    hours:"Reading Terminal Market 约 8:00–18:00",
+    feat:["Reading Terminal 有家庭洗手间 / 换台","餐厅可以要角落座位"],
+    noFeat:["餐厅内无哺乳室 / 无换台"],
+    note:"Day 1 这一站是 4.5 小时车程的中点，是必须处理好的一次。最省事的做法：<b>停好车后在车里先喂一次、换一次尿布</b>（车内私密、暖和、不用找地方），再进餐厅吃饭。饭后散步到友谊牌坊那 20 分钟也正好让宝宝消食。",
+    conf:"vf", confTxt:"Reading Terminal 家庭洗手间建议到场确认"},
+
+  rest:{icon:"🛣️", name:"I-95 沿途休息区", sub:"Day 1 去程 / Day 5 回程",
+    loc:"<b>Maryland House</b>（I-95 北行，MD 首个大休息区）和 <b>Delaware Welcome Center</b>（I-95 北行，Newark, DE）都是翻新过的大型服务区，有家庭洗手间 + 换尿布台",
+    hours:"24 小时",
+    feat:["家庭洗手间（可关门喂奶）","换尿布台","餐饮区有热水可冲奶"],
+    noFeat:["无独立哺乳室"],
+    note:"家庭洗手间是单间可上锁的，关上门喂奶完全可行。两处里 <b>Delaware Welcome Center 更新更干净</b>。行程里计划停 20 分钟：换尿布 + 喂奶 + 大人上洗手间刚好，别超时否则到纽约会撞晚高峰。",
+    conf:"vf", confTxt:"两处均为翻新服务区，家庭洗手间到场确认"},
+
+  restaurant:{icon:"🥢", name:"行程中的中餐厅（通用）", sub:"Tri Dim · 汉朝 · CheLi · Peppercorn · 川山甲 · 云之南 · Chow House",
+    loc:"这些店都是中小型餐厅，<b>没有哺乳室</b>，洗手间多为单间且狭小，大多没有换尿布台",
+    hours:"—",
+    feat:["可以要角落座位 / 靠墙位","纽约州法律保护公共场所哺乳"],
+    noFeat:["无哺乳室","洗手间多无换台"],
+    note:"<b>纽约州法律明确允许在任何公共场所哺乳</b>，餐厅不得要求你离开或遮挡。实操建议：<br>① 订位时写一句要角落或靠墙的位子<br>② 带一条哺乳巾，在座位上喂最省事<br>③ <b>Peppercorn Station 离酒店只有 4 分钟</b>，Day 2 晚餐这顿最容易回房间处理<br>④ 换尿布尽量在出门前 / 回酒店后解决",
+    conf:"ok", confTxt:"小型餐厅无哺乳室设施属常态",
+    links:[["⚖️ 纽约州哺乳权利","https://www.health.ny.gov/community/pregnancy/breastfeeding/mothers_bill_of_rights.htm"]]},
+
+  apps:{icon:"📱", name:"临时找哺乳室的两个 App", sub:"出门前装好，比现场瞎找快",
+    loc:"全城通用",
+    hours:"—",
+    feat:["Mamava：独立哺乳舱地图（App 内可解锁舱门）","Moms Pump Here：众包哺乳室地图，覆盖最广"],
+    note:"<b>Mamava</b> 是带门带插座的独立哺乳舱，在机场、大型商场、球场比较多，曼哈顿中城数量有限但值得查一下。<b>Moms Pump Here</b> 信息是用户上传的，覆盖面更广，但不保证最新 —— 看到合适的先打个电话确认再专门绕过去。",
+    conf:"ok", confTxt:"",
+    links:[["📱 Mamava 地图","https://mamava.com/pages/find-mamava"],
+           ["📱 Moms Pump Here","https://www.momspumphere.com/"]]}
+};
+/* 没有自己卡片的地点，指向哪一张卡 */
+var LRMAP = {
+  tridim:"restaurant", donglai:"restaurant", lunar:"restaurant", cheli:"restaurant",
+  minetta:"restaurant", chowhouse:"restaurant", mountain:"restaurant", ninthave:"restaurant",
+  cpark72:"cpark81", bethesda:"cpark81", cpmall:"cpark81", bowbridge:"cpark81",
+  phlchinatown:"emei"
+};
+/* 「全部哺乳点」宫格顺序 */
+var LRORDER = ["hotel","met","amnh","cpark81","wsp","chinatown","rock","saks","times","emei","rest","restaurant","apps"];
+
 /* ============ 图片卡片数据 ============ */
 var IMG = "https://upload.wikimedia.org/wikipedia/commons/thumb/";
 var G = {
-  met:{title:"MET 七个必看",sub:"左右滑动 · 建议按此顺序走",items:[
-    {t1:"丹德神庙",t2:"Temple of Dendur",w:"埃及厅 · Gallery 131",d:"整座公元前 15 年的努比亚神庙搬进玻璃大厅，旁边是水池。MET 最震撼的一间，必看第一站。",
-     i:"3/34/Dendur_Temple_in_Metropolitan_Museum_of_Art_20240523.jpg/960px-Dendur_Temple_in_Metropolitan_Museum_of_Art_20240523.jpg"},
-    {t1:"大厅穹顶",t2:"The Great Hall",w:"一进门 · Gallery 100",d:"进门第一眼的巨大穹顶和花卉装置。先在这里寄大衣、拿地图、分配今天的路线。",
+  met:{title:"MET 必看 · 按今天走的顺序",sub:"左右滑动 · 前 6 个是上半场，后 5 个是下半场",items:[
+    {t1:"大厅穹顶",t2:"The Great Hall",w:"上半场 · 一进门 Gallery 100",d:"进门第一眼的巨大穹顶和花卉装置。先在这里寄大衣、拿纸地图、分配今天的路线。",
      i:"7/74/2008-10-23_Interior_of_the_Metropolitan_03.jpg/960px-2008-10-23_Interior_of_the_Metropolitan_03.jpg"},
-    {t1:"希腊罗马雕塑院",t2:"Greek & Roman Court",w:"一楼 · Gallery 162",d:"天光大厅里满是大理石雕像，空间开阔，推车最好走的一个展厅。",
-     i:"e/e0/-Sculptures_in_Roman_Court%3B_Sacrificial_Altar%3B_Greek_Sculpture_Gallery%3B_Statues_in_Greek_and_Roman_Sculpture_Court-_MET_DP323109.jpg/960px--Sculptures_in_Roman_Court%3B_Sacrificial_Altar%3B_Greek_Sculpture_Gallery%3B_Statues_in_Greek_and_Roman_Sculpture_Court-_MET_DP323109.jpg"},
-    {t1:"欧洲绘画",t2:"European Paintings",w:"二楼 · Gallery 600–644",d:"梵高、莫奈、伦勃朗、维米尔都在这一层。2023 年重新装修后采自然光，非常值得慢看。",
-     i:"5/53/Head_of_the_Virgin_by_Emmanuel_Tzan%C3%A8s_European_Paintings_in_Gallery_303_The_Metropolitan_Museum_of_Art.jpg/960px-Head_of_the_Virgin_by_Emmanuel_Tzan%C3%A8s_European_Paintings_in_Gallery_303_The_Metropolitan_Museum_of_Art.jpg"},
-    {t1:"美国厅中庭",t2:"Charles Engelhard Court",w:"美国厅 · Gallery 700",d:"玻璃顶中庭 + 整面银行立面，有长椅和树，是全馆最舒服的休息点，适合老人歇脚、宝宝换气。",
+    {t1:"丹德神庙",t2:"Temple of Dendur",w:"上半场 · 埃及厅 Gallery 131",d:"整座公元前 15 年的努比亚神庙搬进玻璃大厅，旁边是水池。MET 最震撼的一间，开门第一个小时人最少。",
+     i:"3/34/Dendur_Temple_in_Metropolitan_Museum_of_Art_20240523.jpg/960px-Dendur_Temple_in_Metropolitan_Museum_of_Art_20240523.jpg"},
+    {t1:"美国厅中庭",t2:"Charles Engelhard Court",w:"上半场 · 美国厅 Gallery 700",d:"玻璃顶中庭 + 整面 1824 年银行立面，还有蒂法尼彩玻璃和圣高登斯的镀金《黛安娜》。有长椅和树，<b>全馆最舒服的休息点</b>，适合老人歇脚、宝宝换气。",
      i:"2/22/Charles_Engelhard_Court_%28American_Wing_at_The_Met%29.jpg/960px-Charles_Engelhard_Court_%28American_Wing_at_The_Met%29.jpg"},
-    {t1:"阿斯特中式庭院",t2:"Astor Chinese Garden Court",w:"亚洲艺术 · Gallery 217",d:"苏州园林原样复建，有水有太湖石，安静，中文语境下特别有共鸣。",
+    {t1:"华盛顿横渡特拉华河",t2:"Washington Crossing the Delaware · Leutze",w:"上半场 · 二楼美国厅 Gallery 760",d:"3.8 米 × 6.5 米的巨幅，美国最有名的历史画。<b>就在 Engelhard 中庭上一层</b>，在中庭歇脚时顺便上去看一眼。",
+     i:"9/95/Washington_Crossing_the_Delaware_by_Emanuel_Leutze%2C_MMA-NYC%2C_1851.jpg/960px-Washington_Crossing_the_Delaware_by_Emanuel_Leutze%2C_MMA-NYC%2C_1851.jpg"},
+    {t1:"盔甲与武器厅",t2:"Arms & Armor",w:"上半场 · 一楼 Gallery 371",d:"四匹披甲战马列队，视觉冲击最强。小朋友和成年人都爱，就在美国厅南边一拐。",
+     i:"9/95/Arms_and_Armor_gallery_371%2C_Metropolitan_Museum_of_Art_01.jpg/960px-Arms_and_Armor_gallery_371%2C_Metropolitan_Museum_of_Art_01.jpg"},
+    {t1:"阿斯特中式庭院",t2:"Astor Chinese Garden Court",w:"上半场收尾 · 二楼 Gallery 217",d:"苏州园林原样复建，有水有太湖石，全馆最安静的一间，中文语境下特别有共鸣。推车从 372 旁的电梯上来。",
      i:"2/25/Astor_court_colonnade.jpg/960px-Astor_court_colonnade.jpg"},
-    {t1:"盔甲与武器厅",t2:"Arms & Armor",w:"一楼 · Gallery 371",d:"四匹披甲战马列队，视觉冲击强。小朋友和成年人都爱，放在下半场提神。",
-     i:"9/95/Arms_and_Armor_gallery_371%2C_Metropolitan_Museum_of_Art_01.jpg/960px-Arms_and_Armor_gallery_371%2C_Metropolitan_Museum_of_Art_01.jpg"}
+    {t1:"希腊罗马雕塑院",t2:"Greek & Roman Court",w:"下半场 · 一楼 Gallery 162",d:"天光大厅里满是大理石雕像，空间开阔，<b>推车最好走的一个展厅</b>，宝宝也最容易安静。",
+     i:"e/e0/-Sculptures_in_Roman_Court%3B_Sacrificial_Altar%3B_Greek_Sculpture_Gallery%3B_Statues_in_Greek_and_Roman_Sculpture_Court-_MET_DP323109.jpg/960px--Sculptures_in_Roman_Court%3B_Sacrificial_Altar%3B_Greek_Sculpture_Gallery%3B_Statues_in_Greek_and_Roman_Sculpture_Court-_MET_DP323109.jpg"},
+    {t1:"希腊青年立像",t2:"Marble statue of a kouros",w:"下半场 · 153 / 154 雕像长廊",d:"公元前 590 年的大理石少年像，希腊早期雕塑的教科书作品。从大厅往罗马中庭走的路上就会经过。",
+     i:"8/8f/Marble_statue_of_a_kouros_%28youth%29_MET_DT247656.jpg/960px-Marble_statue_of_a_kouros_%28youth%29_MET_DT247656.jpg"},
+    {t1:"欧洲绘画",t2:"European Paintings 1250–1800",w:"下半场 · 二楼 Gallery 600–644",d:"伦勃朗、维米尔、卡拉瓦乔、埃尔·格列柯、老布鲁盖尔《收割者》都在这一片。2023 年重装后是自然采光，从大楼梯上来就是入口。",
+     i:"5/53/Head_of_the_Virgin_by_Emmanuel_Tzan%C3%A8s_European_Paintings_in_Gallery_303_The_Metropolitan_Museum_of_Art.jpg/960px-Head_of_the_Virgin_by_Emmanuel_Tzan%C3%A8s_European_Paintings_in_Gallery_303_The_Metropolitan_Museum_of_Art.jpg"},
+    {t1:"维米尔《持水罐的少妇》",t2:"Young Woman with a Water Pitcher · Vermeer",w:"下半场 · 欧洲绘画 600–644 内",d:"全世界公认的维米尔只有约 35 幅，MET 一家就有 5 幅，这张是最有名的。<b>具体展厅号到场看指示牌</b>——画作偶尔会换厅。",
+     i:"0/03/Young_Woman_with_a_Water_Pitcher_MET_DP353257.jpg/960px-Young_Woman_with_a_Water_Pitcher_MET_DP353257.jpg"},
+    {t1:"梵高《戴草帽的自画像》",t2:"Self-Portrait with a Straw Hat · van Gogh",w:"有时间再看 · 19 世纪厅 800–830",d:"梵高、莫奈《睡莲》、德加、修拉都在 19 世纪厅，<b>和欧洲绘画同一层、继续往西走</b>。看完 600–644 还有劲就过去，没劲就留给下次。",
+     i:"a/a8/Van_Gogh_Self-Portrait_with_Straw_Hat_1887-Metropolitan.jpg/960px-Van_Gogh_Self-Portrait_with_Straw_Hat_1887-Metropolitan.jpg"}
   ]},
   amnh:{title:"自然历史博物馆必看",sub:"左右滑动 · 五个重点展厅",items:[
     {t1:"重龙骨架",t2:"Barosaurus, Roosevelt Rotunda",w:"一楼大厅 · 进门即见",d:"15 米高的重龙抬头护幼，是全馆第一张照片。从 81 St 地铁通道进来会先到地下层，记得上到一楼大厅看这个。",
@@ -969,16 +1283,16 @@ var G = {
     {t1:"弓桥",t2:"Bow Bridge",w:"③ 喷泉往西北",d:"湖面上的铸铁拱桥，背景是上西区天际线。桥面平缓好推。若体力不够，这个可以跳过直接往 72 街出。",
      i:"9/91/Bow_Bridge_panorama_Central_Park_%2886746p%29.jpg/960px-Bow_Bridge_panorama_Central_Park_%2886746p%29.jpg"}
   ],places:["cpark81","bethesda","cpmall","bowbridge","cpark72"]},
-  village:{title:"格林威治村三站",sub:"全程步行 · 约 2 小时 · ②A/②B 午餐二选一",items:[
+  village:{title:"村里 + 唐人街",sub:"全程步行 · ②A/②B 午餐二选一 · ③ 唐人街休息",items:[
     {t1:"华盛顿广场拱门",t2:"Washington Square Arch",w:"① W 4 St 地铁出站即到",d:"纽约大学的精神地标。拱门正对第五大道，常有街头钢琴和表演。1 小时足够，NYU 校园就散在公园四周。",
      i:"c/c0/Washington_Square_Arch_September_2022.jpg/960px-Washington_Square_Arch_September_2022.jpg"},
     {t1:"云之南 South of the Clouds",t2:"16 W 8th St · 云南米线",w:"② 公园往北 3 分钟 · 午餐",d:"Greenwich Village 的创始店，招牌是<b>过桥米线</b>。<b>不订位，直接 walk-in</b>，所以建议 11:40 前到，避开午市排队。",
      i:"9/92/Crossing_the_Bridge_Noodle_at_Qian_Xiang_Yuan.jpg/960px-Crossing_the_Bridge_Noodle_at_Qian_Xiang_Yuan.jpg"},
-    {t1:"Chow House（二选一）",t2:"181 Bleecker St · 川菜",w:"②B 公园往南 5 分钟",d:"另一个午餐选项，正宗川菜。<b>和云之南二选一</b>，当天看排队情况决定。位置更顺路——吃完往西南走就是 90 Bedford。",
+    {t1:"Chow House（二选一）",t2:"181 Bleecker St · 川菜",w:"②B 公园往南 5 分钟 · 去唐人街更近",d:"另一个午餐选项，正宗川菜。<b>和云之南二选一</b>，当天看排队情况决定。位置更顺路——吃完一路往南走 18 分钟就是唐人街。",
      i:"7/73/Authentic_Mapo_Tofu.jpg/960px-Authentic_Mapo_Tofu.jpg"},
-    {t1:"《老友记》公寓",t2:"90 Bedford St",w:"③ 饭后步行 12 分钟",d:"Bedford &amp; Grove 街角那栋红砖楼。<b>私人民宅，只拍外观，别进楼道、别大声。</b>沿途街区本身就很美，慢慢走。",
-     i:"5/59/Grove_Street%2C_Greenwich_Village%2C_NYC.jpg/960px-Grove_Street%2C_Greenwich_Village%2C_NYC.jpg"}
-  ],places:["wsp","minetta","chowhouse","friends"]},
+    {t1:"曼哈顿唐人街",t2:"Mott St · Canal St",w:"③ 饭后步行 18–25 分钟",d:"Mott St 是老唐人街的主街，招牌密、烟火气足。<b>13:25–15:30 这 2 小时是今天唯一的休息窗口</b>：找家点心店坐下来，宝宝在推车里补一觉。老街人行道窄，推车尽量走 Canal 或 Centre St。",
+     i:"d/df/Mott_Street%2C_Chinatown%2C_Manhattan%2C_New_York_%287237352760%29.jpg/960px-Mott_Street%2C_Chinatown%2C_Manhattan%2C_New_York_%287237352760%29.jpg"}
+  ],places:["wsp","minetta","chowhouse","chinatown"]},
   midtown:{title:"中城圣诞三站",sub:"16:00 之后 · 晚餐夹在第二和第三站之间",items:[
     {t1:"洛克菲勒圣诞树",t2:"Rockefeller Center Tree",w:"① 16:00–17:00",d:"约 25 米高的云杉，顶上是施华洛世奇星。<b>16 点刚亮灯时人最少</b>，19 点后挤到推车很难走。顺便看 Channel Gardens 天使灯。",
      i:"9/95/Rockefeller_Center_Christmas_Tree%2C_2023-12-02.jpg/960px-Rockefeller_Center_Christmas_Tree%2C_2023-12-02.jpg"},
@@ -1006,15 +1320,18 @@ var R = {
   d3c:{name:"Day 3 ③ 公园 → 酒店 → CheLi 晚餐",mode:"🚕 打车",tm:"driving",
     sub:"16:15 出园 · 回酒店停 20 分钟 · 17:10 出发 · 5:45 PM 订位",
     stops:["cpark72","hotel","cheli"]},
-  d4a:{name:"Day 4 ①A 村内步行线 · 走云之南",mode:"🚶 步行",tm:"walking",
-    sub:"午餐选云之南时用这条 · 公园往北 3 分钟，再往南走到 90 Bedford",
-    stops:["wsp","minetta","friends"]},
-  d4a2:{name:"Day 4 ①B 村内步行线 · 走 Chow House",mode:"🚶 步行",tm:"walking",
-    sub:"午餐选 Chow House 时用这条 · 公园往南，更顺路",
-    stops:["wsp","chowhouse","friends"]},
-  d4b:{name:"Day 4 ② 中城圣诞步行线",mode:"🚶 步行",tm:"walking",
-    sub:"16:00 后出发 · 46 街吃完晚餐再折回第五大道（约 14 分钟）",
-    stops:["hotel","rock","times","mountain","saks"]},
+  d4a:{name:"Day 4 ①A 村里 → 唐人街 · 走云之南",mode:"🚶 步行",tm:"walking",
+    sub:"午餐选云之南时用这条 · 公园往北 3 分钟，再一路南下唐人街（约 25 分钟）",
+    stops:["wsp","minetta","chinatown"]},
+  d4a2:{name:"Day 4 ①B 村里 → 唐人街 · 走 Chow House",mode:"🚶 步行",tm:"walking",
+    sub:"午餐选 Chow House 时用这条 · 去唐人街少走 7 分钟（约 18 分钟）",
+    stops:["wsp","chowhouse","chinatown"]},
+  d4b:{name:"Day 4 ② 唐人街 → 洛克菲勒中心",mode:"🚕 打车",tm:"driving",
+    sub:"15:30 上车 · 20–25 分钟 · 不回酒店，直接去中城（地铁方案见无障碍面板）",
+    stops:["chinatown","rock"]},
+  d4c:{name:"Day 4 ③ 中城圣诞步行线",mode:"🚶 步行",tm:"walking",
+    sub:"16:00 洛克菲勒 → 时代广场 → 46 街晚餐 → 折回 Saks → 走回酒店",
+    stops:["rock","times","mountain","saks","hotel"]},
   d5:{name:"Day 5 · 返回 Rockville",mode:"🚗 驾车",tm:"driving",
     sub:"约 4.5 小时 · Lincoln Tunnel → NJ Turnpike → I-95 S",
     stops:["hotel","Rockville, MD"]}
@@ -1038,6 +1355,7 @@ function routeHTML(key){
         '<span class="sicon">'+(r.mode.match(/^\S+/)||["🗺️"])[0]+'</span>'+
         '<span class="stxt"><b>'+esc(r.name)+'</b><span>'+
           n+' 站 · '+esc(r.mode.replace(/^\S+\s*/,''))+' · '+esc(r.sub)+'</span></span>'+
+        '<a class="smap" target="_blank" rel="noopener" href="'+url+'" title="在 Google 地图打开这条路线" aria-label="在 Google 地图打开这条路线">🗺️</a>'+
         '<span class="sx"><span class="lb"></span><span class="ar">⌄</span></span></summary><div class="rbody">';
   h+='<div class="rh"><b>'+esc(r.name)+'</b><span class="rmode">'+r.mode+'</span></div>';
   h+='<div class="rsub">'+esc(r.sub)+'</div>';
@@ -1077,9 +1395,79 @@ function placeHTML(id){
     });
     h+='</div>';
   }
+  if(lrKey(id)) h+='<div class="pacts" style="margin-top:8px">'+lrBtnHTML(lrKey(id))+'</div>';
   return h;
 }
+
+/* ============ 哺乳室图标 + 弹窗 ============ */
+function lrKey(id){ return LR[id] ? id : (LRMAP[id] || null); }
+function lrBtnHTML(k){
+  var L=LR[k]; if(!L) return "";
+  var lab = L.lab || (/哺乳室|私密/.test((L.feat||[]).join('')) ? '哺乳室 &amp; 换尿布' : '哺乳 / 换尿布说明');
+  return '<button class="lrbtn" type="button" data-lr="'+k+'"><i>🤱</i>'+lab+'</button>';
+}
 document.querySelectorAll('.place[data-p]').forEach(function(el){ el.innerHTML = placeHTML(el.dataset.p); });
+
+/* 宫格 */
+(function(){
+  var box=document.getElementById('lrall'); if(!box) return;
+  box.innerHTML = LRORDER.filter(function(k){return LR[k];}).map(function(k){
+    var L=LR[k];
+    return '<button class="lrcell" type="button" data-lr="'+k+'"><i>'+L.icon+'</i>'+
+           '<span class="lc"><b>'+esc(L.name.replace(/\s*·.*$/,''))+'</b><span>'+esc(L.sub)+'</span></span></button>';
+  }).join('');
+})();
+
+/* 弹窗 */
+(function(){
+  var ov=document.createElement('div');
+  ov.id='lrov';
+  ov.innerHTML='<div id="lrcard" role="dialog" aria-modal="true" aria-label="哺乳室信息"></div>';
+  document.body.appendChild(ov);
+  var card=ov.querySelector('#lrcard'), lastY=0;
+
+  function body(L){
+    var h='<div class="lrh"><span class="li">'+L.icon+'</span><span class="lt"><b>'+esc(L.name)+
+          '</b><span>'+esc(L.sub)+'</span></span>'+
+          '<button class="lx" type="button" data-lrclose="1" aria-label="关闭">✕</button></div><div class="lrb">';
+    h+='<div class="lrow"><b>位置</b><span>'+L.loc+'</span></div>';
+    if(L.hours && L.hours!=='—') h+='<div class="lrow"><b>时间</b><span>'+esc(L.hours)+'</span></div>';
+    var f='';
+    if(L.feat) f+=L.feat.map(function(x){return '<span>✓ '+x+'</span>';}).join('');
+    if(L.noFeat) f+=L.noFeat.map(function(x){return '<span class="no">✕ '+x+'</span>';}).join('');
+    if(f) h+='<div class="lrow"><b>设施</b><span><div class="lrfeat">'+f+'</div></span></div>';
+    if(L.note) h+='<div class="lrnote">💡 '+L.note+'</div>';
+    h+='<div class="lrconf '+(L.conf==='ok'?'ok':'vf')+'">'+
+       (L.conf==='ok'?'✓ 基本确定':'⚠ 需到场 / 电话确认')+
+       (L.confTxt?' · '+esc(L.confTxt):'')+'</div>';
+    if(L.tel||L.links){
+      h+='<div class="lracts">';
+      if(L.tel) h+='<a class="btn" href="tel:'+L.tel+'">📞 '+L.tel.replace(/^\+1/,'')+'</a>';
+      if(L.links) L.links.forEach(function(x){
+        h+='<a class="btn g" target="_blank" rel="noopener" href="'+x[1]+'">'+x[0]+'</a>';
+      });
+      h+='</div>';
+    }
+    return h+'</div>';
+  }
+  function open(k){
+    var L=LR[k]; if(!L) return;
+    card.innerHTML=body(L); card.scrollTop=0;
+    lastY=window.scrollY;
+    ov.classList.add('on');
+    document.body.style.overflow='hidden';
+  }
+  function close(){
+    ov.classList.remove('on');
+    document.body.style.overflow='';
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-lr]');
+    if(b){ e.preventDefault(); open(b.dataset.lr); return; }
+    if(e.target.closest('[data-lrclose]') || e.target===ov) close();
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+})();
 
 function galHTML(key){
   var g=G[key]; if(!g) return "";
@@ -1104,20 +1492,6 @@ document.querySelectorAll('.gcard img').forEach(function(im){
   im.addEventListener('load',show);
   im.addEventListener('error',function(){ var ph=im.parentNode.querySelector('.ph'); if(ph) ph.textContent='🖼️ 需联网加载'; });
 });
-
-/* 全部路线总表 */
-(function(){
-  var h="";
-  ["d1","d2","d3a","d3b","d3c","d4a","d4a2","d4b","d5"].forEach(function(k){ h+=routeHTML(k); });
-  h+='<div class="box"><h4>保底备选</h4>'+
-     '<div class="place">'+placeHTML("ninthave")+'</div></div>';
-  var box=document.getElementById('allplaces');
-  box.innerHTML=h;
-  // 总表里的路线用独立的 key，并默认展开
-  box.querySelectorAll('details.route[data-k]').forEach(function(d){
-    d.dataset.k='ra:'+d.dataset.k.slice(2); d.setAttribute('open','');
-  });
-})();
 
 /* ============ 复制地址 ============ */
 var toastEl=document.getElementById('toast'), toastT;
@@ -1320,6 +1694,310 @@ function sync(){
   links.forEach(function(a){ a.classList.toggle('on', a.dataset.s===cur); });
 }
 window.addEventListener('scroll',sync,{passive:true}); sync();
+
+/* ============ 每日路线动画地图（循环播放） ============ */
+(function(){
+  if(typeof RMAP!=='object') return;
+  var MAXK=2.9, PAD=0.14, TOTAL=11000, ZOOM=780, HOLD=760, ENDHOLD=2100, LIFTMS=1500;
+  var TKEY='nyc2026:maptheme';
+  var LIGHT = (function(){ try{ return localStorage.getItem(TKEY)==='light'; }catch(e){ return false; } })();
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function col(s){ return (LIGHT && s.cl) ? s.cl : s.c; }
+  function pathD(p){
+    var d='M'+p[0][0]+' '+p[0][1];
+    for(var i=1;i<p.length;i++) d+='L'+p[i][0]+' '+p[i][1];
+    return d;
+  }
+  function bbox(p){
+    var x0=p[0][0],x1=x0,y0=p[0][1],y1=y0;
+    p.forEach(function(q){ if(q[0]<x0)x0=q[0]; if(q[0]>x1)x1=q[0]; if(q[1]<y0)y0=q[1]; if(q[1]>y1)y1=q[1]; });
+    return [x0,y0,x1-x0,y1-y0];
+  }
+  /* 把一个图像坐标矩形变成 stage 的 transform；百分比写法与显示尺寸无关 */
+  function view(r,W,H,mk){
+    var cx=r[0]+r[2]/2, cy=r[1]+r[3]/2;
+    var pw=r[2]+W*PAD, ph=r[3]+H*PAD;
+    var k=Math.min(W/Math.max(pw,1), H/Math.max(ph,1));
+    k=Math.max(1,Math.min(mk||MAXK,k));
+    var tx=50-k*(cx/W*100), ty=50-k*(cy/H*100);
+    tx=Math.min(0,Math.max(100*(1-k),tx)); ty=Math.min(0,Math.max(100*(1-k),ty));
+    return {k:k, t:'translate('+tx.toFixed(3)+'%,'+ty.toFixed(3)+'%) scale('+k.toFixed(4)+')'};
+  }
+
+  function build(host){
+    var key=host.dataset.m, D=RMAP[key]; if(!D) return null;
+    var W=D.w, H=D.h;
+    /* 楼层图层（MET 馆内图）：原色底图，固定按浅色配色渲染 */
+    var FLS=D.floors||null, LT=!!D.lightOnly||LIGHT;
+    function col(s){ return (LT && s.cl) ? s.cl : s.c; }
+    function att(s,i){ return ' data-s="'+i+'"'+(FLS?' data-f="'+(s.fl||FLS[0].id)+'"':''); }
+    var h='<div class="rmh"><span class="ic">'+(FLS?'🏛️':'🗺️')+'</span><span class="tx"><b>'+esc(D.title)+
+          '</b><span>'+esc(D.sub)+'</span></span>';
+    if(FLS){
+      h+='<span class="flsw">';
+      FLS.forEach(function(f){ h+='<button type="button" data-fl="'+f.id+'">'+esc(f.lab)+'</button>'; });
+      h+='</span>';
+    } else {
+      h+='<button class="rmb" type="button" data-act="th" aria-label="深色 / 浅色底图">'+(LIGHT?'🌙':'☀️')+'</button>';
+    }
+    h+='<button class="rmb" type="button" data-act="pp" aria-label="播放 / 暂停">⏸</button>'+
+       '<button class="rmb" type="button" data-act="rs" aria-label="重播">⟲</button></div>';
+    h+='<div class="rmwrap" style="aspect-ratio:'+W+'/'+H+'"><div class="rmstage">';
+    if(FLS) FLS.forEach(function(f){
+      h+='<img class="fl" data-f="'+f.id+'" alt="'+esc(D.title+' · '+f.lab)+'" loading="lazy" decoding="async" src="'+f.img+'">';
+    });
+    else h+='<img alt="'+esc(D.title)+' 路线底图" loading="lazy" decoding="async" src="'+(LIGHT?D.imgL:D.img)+'">';
+    h+='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true">';
+    D.segs.forEach(function(s,i){
+      h+='<path class="bs'+(s.d?' dsh':'')+(s.v?' vt':'')+'"'+att(s,i)+' d="'+pathD(s.p)+'" stroke="'+col(s)+'"/>';
+    });
+    D.segs.forEach(function(s,i){
+      h+='<path class="gl'+(s.v?' vt':'')+'"'+att(s,i)+' data-g="'+i+'" data-md="'+s.m+'" d="'+pathD(s.p)+'" stroke="'+col(s)+'"/>'+
+         '<path class="lv'+(s.v?' vt':'')+'"'+att(s,i)+' data-i="'+i+'" data-md="'+s.m+'" d="'+pathD(s.p)+'" stroke="'+col(s)+'"/>';
+    });
+    h+='</svg>';
+    D.marks.forEach(function(m){
+      var L=m.xy[0]/W*100, T=m.xy[1]/H*100;
+      h+='<div class="mk '+(L>60?'l':'r')+(m.k==='st'?' st':'')+'" data-id="'+m.id+'"'+
+         (FLS&&m.fl?' data-f="'+m.fl+'"':'')+
+         (m.k==='st'?' data-near="'+m.near+'"':'')+
+         ' style="left:'+L.toFixed(2)+'%;top:'+T.toFixed(2)+'%">'+
+         '<i class="dot">'+m.n+'</i><span class="chip"><b>'+esc(m.t)+'</b>'+
+         (m.s?'<em>'+esc(m.s)+'</em>':'')+'</span></div>';
+    });
+    h+='<div class="lift"></div><div class="hd"></div></div>';
+    h+='<div class="rmcap"><span></span></div><div class="rmbar"></div></div>';
+    var seen={}, lg='';
+    D.segs.forEach(function(s){ if(!seen[s.m]){ seen[s.m]=1;
+      lg+='<span data-m="'+s.m+'"><i style="background:'+col(s)+'"></i>'+esc(s.ml)+'</span>'; } });
+    h+='<div class="rmfoot"><span class="lg">'+lg+'</span>'+
+       '<span class="at">'+esc(D.att||'底图 © OpenStreetMap · 路线 OSRM')+'</span></div>';
+    host.innerHTML=h;
+    if(!(window.CSS && CSS.supports && CSS.supports('aspect-ratio','1/1')))
+      host.querySelector('.rmwrap').style.paddingBottom=(H/W*100).toFixed(3)+'%';
+
+    var stage=host.querySelector('.rmstage'),
+        img=host.querySelector('.rmstage > img'),
+        caps=host.querySelector('.rmcap span'),
+        bar=host.querySelector('.rmbar'),
+        head=host.querySelector('.hd'),
+        lift=host.querySelector('.lift'),
+        mks={}, lives=[], glows=[], lens=[], durs=[], views=[], total=0;
+    host.querySelectorAll('.mk').forEach(function(e){ mks[e.dataset.id]=e; });
+    if(!FLS){
+      img.addEventListener('load',function(){ img.classList.add('on'); });
+      if(img.complete && img.naturalWidth) img.classList.add('on');
+    }
+
+    /* ---- 楼层图层：把目标楼层叠到前一层上（不画跨楼层连线） ---- */
+    var curF=null, flbtn={};
+    host.querySelectorAll('.flsw button').forEach(function(b){ flbtn[b.dataset.fl]=b; });
+    function setFloor(id){
+      if(!FLS || !id || curF===id) return;
+      curF=id;
+      host.querySelectorAll('.rmstage > img.fl').forEach(function(e){
+        e.classList.toggle('on', e.dataset.f===id); });
+      host.querySelectorAll('.rmstage svg path[data-f],.rmstage .mk[data-f]').forEach(function(e){
+        var off = e.dataset.f!==id;
+        e.classList.toggle('xf', off);
+        e.style.opacity = off ? '0' : '';      /* 行内样式，避免和底图的 opacity 规则打架 */
+      });
+      Object.keys(flbtn).forEach(function(k){ flbtn[k].classList.toggle('on', k===id); });
+    }
+    if(FLS) setFloor(D.f0||FLS[0].id);            /* 还没播放时也要先把首层显示出来 */
+
+    host.querySelectorAll('path.lv').forEach(function(p,i){
+      var s=D.segs[i], L=0;
+      if(s.v) L=1;                                /* 上下楼：没有线，只有一次换层 */
+      else { try{ L=p.getTotalLength(); }catch(e){ L=0; } }
+      if(!L||!isFinite(L)) L=1;
+      lens.push(L); lives.push(p); total+=L;
+      p.style.strokeDasharray=L; p.style.strokeDashoffset=L;
+      views.push(view(bbox(s.p),W,H,D.maxk));
+    });
+    host.querySelectorAll('path.gl').forEach(function(p,i){
+      p.style.strokeDasharray=lens[i]; p.style.strokeDashoffset=lens[i]; glows.push(p);
+    });
+    lens.forEach(function(L,i){
+      durs.push(D.segs[i].v ? LIFTMS : Math.max(820,Math.min(3200, L/total*TOTAL)));
+    });
+    var full=view([0,0,W,H],W,H);
+
+    function setView(v){
+      stage.style.transform=v.t;
+      stage.style.setProperty('--cs',(1/v.k).toFixed(3));
+      stage.style.setProperty('--sw',(3.4/v.k).toFixed(3));
+    }
+    function draw(i,f){
+      if(D.segs[i].v) return;                     /* 上下楼没有线可画 */
+      var o=lens[i]*(1-f);
+      lives[i].style.strokeDashoffset=o; glows[i].style.strokeDashoffset=o;
+      if(f>0){
+        var pt=lives[i].getPointAtLength(lens[i]*f);
+        head.style.left=(pt.x/W*100)+'%'; head.style.top=(pt.y/H*100)+'%';
+      }
+    }
+    function reset(){
+      lives.forEach(function(p,i){ p.style.strokeDashoffset=lens[i]; glows[i].style.strokeDashoffset=lens[i]; });
+      Object.keys(mks).forEach(function(k){ mks[k].classList.remove('ac','dn'); });
+      head.classList.remove('on'); lift.classList.remove('on'); bar.style.width='0';
+      if(FLS){ curF=null; setFloor(D.f0||FLS[0].id); }
+      setView(full); caps.innerHTML='';
+    }
+    function mark(id,on){
+      var e=mks[id]; if(!e) return;
+      Object.keys(mks).forEach(function(k){ if(k!==id) mks[k].classList.remove('ac'); });
+      if(on){ e.classList.add('ac'); e.classList.add('dn'); }
+    }
+    var stlist=[];                                /* ★ 名作标记 */
+    host.querySelectorAll('.mk.st').forEach(function(e){ stlist.push(e); });
+    function stars(i){
+      stlist.forEach(function(e){ if(+e.dataset.near===i) e.classList.add('ac'); });
+    }
+    function theme(){
+      LT = !!D.lightOnly || LIGHT;
+      host.classList.toggle('lt',LT);
+      if(!FLS) img.src = LIGHT ? D.imgL : D.img;
+      host.querySelectorAll('svg path[data-s]').forEach(function(pt){
+        pt.setAttribute('stroke', col(D.segs[+pt.dataset.s]));
+      });
+      host.querySelectorAll('.rmfoot .lg span[data-m]').forEach(function(sp){
+        var sg=null;
+        D.segs.forEach(function(x){ if(!sg && x.m===sp.dataset.m) sg=x; });
+        if(sg) sp.querySelector('i').style.background=col(sg);
+      });
+      var md=host.querySelector('.rmcap .md');
+      if(md && lastSeg>=0) md.style.color=col(D.segs[lastSeg]);
+      var b=host.querySelector('[data-act="th"]');
+      if(b) b.textContent = LIGHT?'🌙':'☀️';
+    }
+    var lastSeg=-1;
+    function cap(i){
+      lastSeg=i;
+      var s=D.segs[i];
+      caps.innerHTML='<span class="md" style="color:'+col(s)+'">'+esc(s.ml)+'</span>'+s.lab;
+    }
+
+    if(reduce){                                  // 关闭动画：直接显示完整路线
+      lives.forEach(function(p,i){ p.style.strokeDashoffset=0; glows[i].style.strokeDashoffset=0; });
+      Object.keys(mks).forEach(function(k){ mks[k].classList.add('dn'); });
+      setView(full); caps.innerHTML='<span class="md" style="color:var(--gold)">全程</span>'+esc(D.sub);
+      host.querySelectorAll('[data-act="pp"],[data-act="rs"]').forEach(function(b){ b.style.display='none'; });
+      if(FLS) setFloor(D.f0||FLS[0].id);
+      theme();
+      return {host:host, step:null, reset:function(){}, restart:function(){},
+              shift:function(){}, theme:theme, floor:setFloor, jump:null};
+    }
+
+    /* ---- 时间线状态机 ---- */
+    var ph=0, seg=0, t0=0, paused=false, started=false, jumpTo=-1;
+    function enter(p,i,now){
+      ph=p; seg=i; t0=now;
+      var s=D.segs[i];
+      if(p===0){
+        if(s.v && s.at){ lift.style.left=(s.at[0]/W*100)+'%'; lift.style.top=(s.at[1]/H*100)+'%'; }
+        else lift.classList.remove('on');
+        setFloor(s.fl); setView(views[i]); cap(i); mark(s.a,true); head.classList.remove('on');
+      }
+      if(p===1){
+        if(s.v){ lift.classList.add('on'); setFloor(s.to); }   /* 换层：目标楼层淡入盖住当前层 */
+        else head.classList.add('on');
+        stars(i);                                 /* 这一段路上的名作同时弹出 */
+      }
+      if(p===2){ head.classList.remove('on'); lift.classList.remove('on'); mark(s.b,true); }
+      if(p===3){ setView(full); head.classList.remove('on'); lift.classList.remove('on');
+        caps.innerHTML='<span class="md" style="color:var(--gold)">全程回看</span>'+esc(D.sub);
+        Object.keys(mks).forEach(function(k){ mks[k].classList.remove('ac'); });
+        if(FLS) setFloor(D.f0||FLS[0].id);        /* 全景回看：回到主楼层 */
+        if(stlist.length){                        /* 结尾全景：把所有 ★ 名作一起标出来 */
+          stlist.forEach(function(e){ e.classList.add('ac'); });
+          if(D.wsub) caps.innerHTML='<span class="md" style="color:#a8651a">★ 名作</span>'+D.wsub;
+        } }
+    }
+    function step(now){
+      if(jumpTo>=0){                              /* 点楼层按钮：跳到该层第一段 */
+        var k=jumpTo; jumpTo=-1;
+        lives.forEach(function(p,i){ p.style.strokeDashoffset=lens[i]; glows[i].style.strokeDashoffset=lens[i]; });
+        Object.keys(mks).forEach(function(x){ mks[x].classList.remove('ac','dn'); });
+        bar.style.width='0'; head.classList.remove('on'); lift.classList.remove('on');
+        started=true; enter(0,k,now); return;
+      }
+      if(!started){ started=true; reset(); enter(0,0,now); return; }
+      var e=now-t0;
+      var dmax = ph===0?ZOOM : ph===1?durs[seg] : ph===2?HOLD : ENDHOLD;
+      if(ph===1) draw(seg, Math.min(1,e/dmax));
+      var before=0;
+      for(var i=0;i<seg;i++) before+=lens[i];
+      var prog=(before+(ph>=1?lens[seg]*(ph===1?Math.min(1,e/dmax):1):0))/total;
+      bar.style.width=(ph===3?100:prog*100).toFixed(2)+'%';
+      if(e<dmax) return;
+      if(ph===0) enter(1,seg,now);
+      else if(ph===1){ draw(seg,1); enter(2,seg,now); }
+      else if(ph===2){ if(seg+1<lives.length) enter(0,seg+1,now); else enter(3,seg,now); }
+      else { started=false; }
+    }
+    theme();
+    return {host:host, step:step, reset:reset,
+            restart:function(){ started=false; reset(); },
+            shift:function(dt){ t0+=dt; }, theme:theme, floor:setFloor,
+            jump:function(fid){
+              var k=-1;
+              D.segs.forEach(function(s,i){ if(k<0 && s.fl===fid && !s.v) k=i; });
+              if(k>=0) jumpTo=k;
+            }};
+  }
+
+  /* ---- 调度：只有「展开 + 可见 + 未暂停」的那张图在跑 ---- */
+  var insts=[];
+  document.querySelectorAll('.rmap[data-m]').forEach(function(host){
+    var o=build(host); if(!o) return;
+    o.vis=false; o.userPause=false;
+    insts.push(o);
+    host.addEventListener('click',function(e){
+      var f=e.target.closest('.flsw button');
+      if(f){                                      /* 手动切楼层：跳到该层第一段 */
+        if(o.jump) o.jump(f.dataset.fl); else if(o.floor) o.floor(f.dataset.fl);
+        o.userPause=false;
+        var p2=host.querySelector('[data-act="pp"]'); if(p2) p2.textContent='⏸';
+        return;
+      }
+      var b=e.target.closest('.rmb'); if(!b) return;
+      if(b.dataset.act==='th'){
+        LIGHT=!LIGHT;
+        try{ localStorage.setItem(TKEY, LIGHT?'light':'dark'); }catch(err){}
+        insts.forEach(function(x){ x.theme(); });
+        toast(LIGHT?'已切换到浅色底图 ☀️':'已切换到深色底图 🌙');
+        return;
+      }
+      if(b.dataset.act==='rs'){ o.restart(); o.userPause=false; }
+      else o.userPause=!o.userPause;
+      var pp=host.querySelector('[data-act="pp"]');
+      if(pp) pp.textContent=o.userPause?'▶':'⏸';
+    });
+  });
+  if(insts.length && 'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        insts.forEach(function(o){ if(o.host===en.target) o.vis=en.isIntersecting; });
+      });
+    },{threshold:.12});
+    insts.forEach(function(o){ io.observe(o.host); });
+  } else insts.forEach(function(o){ o.vis=true; });
+
+  (function loop(now){
+    requestAnimationFrame(loop);
+    if(document.hidden) return;
+    insts.forEach(function(o){
+      var day=o.host.closest('details.day');
+      var live = o.vis && !o.userPause && (!day || day.open);
+      if(!o.step){ return; }
+      if(!live){ o.seen=now; return; }
+      if(o.seen){ o.shift(now-o.seen); o.seen=0; }   // 暂停期间不推进时间线
+      o.step(now);
+    });
+  })(0);
+})();
 
 /* 飘雪 */
 (function(){
