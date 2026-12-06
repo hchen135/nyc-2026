@@ -274,8 +274,8 @@ details.gw[open] > summary,details.bx[open] > summary{border-bottom:1px solid va
 .fcard .fh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .fcard .name{font-size:18px;font-weight:600;font-family:"Hoefler Text",Georgia,"PingFang SC",serif}
 .fcard .cn{font-size:12.5px;color:var(--muted);margin-top:2px}
-.fcard .when{font-size:9.5px;letter-spacing:.12em;color:var(--gold);border:1px solid var(--goldline);background:var(--goldbg);
-  padding:4px 8px;border-radius:2px;white-space:nowrap;font-weight:800}
+.fcard .when{font-size:9.5px;letter-spacing:.1em;color:var(--gold);border:1px solid var(--goldline);background:var(--goldbg);
+  padding:4px 8px;border-radius:2px;font-weight:800;flex:0 0 auto;max-width:46%;text-align:right;line-height:1.5}
 .fcard .dish{font-size:13.5px;margin-top:11px;color:var(--ink2)}
 .fcard .dish b{color:var(--ink);font-weight:700}
 
@@ -367,14 +367,13 @@ details.gw[open] > summary,details.bx[open] > summary{border-bottom:1px solid va
   transform:translate(-50%,-50%) scale(var(--cs));box-shadow:0 0 0 3px rgba(255,255,255,.22),0 0 12px 3px rgba(255,255,255,.5);
   opacity:0;transition:opacity .25s}
 .rmstage .hd.on{opacity:1}
-/* caption + footer */
-.rmcap{position:absolute;left:0;right:0;bottom:0;z-index:6;padding:22px 12px 11px;pointer-events:none;
-  background:linear-gradient(180deg,transparent,rgba(13,15,19,.86) 52%,rgba(13,15,19,.95));
-  font-size:12px;line-height:1.45;color:var(--ink2);min-height:38px}
+/* caption：独立一行放在地图下面，不再盖在图上 */
+.rmcap{position:relative;padding:10px 12px 11px;border-top:1px solid var(--line2);background:var(--bg2);
+  font-size:12px;line-height:1.5;color:var(--ink2);min-height:40px}
 .rmcap b{color:var(--ink);font-weight:700}
 .rmcap .md{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:2px;
   margin-right:7px;vertical-align:1px;border:1px solid currentColor;opacity:.95}
-.rmbar{position:absolute;left:0;bottom:0;height:2px;z-index:7;background:var(--gold);width:0;transition:width .12s linear}
+.rmbar{position:absolute;left:0;top:0;height:2px;z-index:7;background:var(--gold);width:0;transition:width .12s linear}
 .rmfoot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;border-top:1px solid var(--line2);
   background:var(--bg2)}
 .rmfoot .lg{display:flex;gap:7px;flex-wrap:wrap;flex:1;min-width:0}
@@ -400,10 +399,7 @@ details.gw[open] > summary,details.bx[open] > summary{border-bottom:1px solid va
 .rmap.lt .mk .chip em{color:#8a6412}
 .rmap.lt .hd{background:#14161b;
   box-shadow:0 0 0 3px rgba(20,22,27,.22), 0 0 12px 3px rgba(0,0,0,.3)}
-.rmap.lt .rmcap{color:#3a3f48;
-  background:linear-gradient(180deg,rgba(246,245,241,0),rgba(246,245,241,.9) 50%,rgba(246,245,241,.97))}
-.rmap.lt .rmcap b{color:#14161b}
-.rmap.lt .rmbar{background:#8a6412}
+/* 字幕行在图外面，始终跟着站点深色 UI，不随底图变浅 */
 
 /* ---------- LACTATION ICON + MODAL ---------- */
 .lrbtn{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;padding:6px 11px;border-radius:3px;
@@ -472,6 +468,22 @@ nav a.on{color:var(--gold);background:var(--goldbg)}
   background:var(--gold);color:#14161b;font-size:13px;font-weight:700;padding:10px 20px;border-radius:3px;
   box-shadow:0 8px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:all .28s;max-width:88vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+/* ---------- 图片署名 ---------- */
+.cred{margin:0 0 26px;border-top:1px solid var(--line2);padding-top:14px}
+.cred summary{cursor:pointer;list-style:none;font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--faint);text-align:center}
+.cred summary::-webkit-details-marker{display:none}
+.cred summary::after{content:" ⌄"}
+.cred[open] summary::after{content:" ⌃"}
+.credb{margin-top:12px;font-size:10.5px;line-height:1.7;color:var(--faint)}
+.credb p{margin:0 0 10px}
+.credb code{font-size:10px;background:var(--card2);padding:1px 4px;border-radius:2px}
+.credb b{color:var(--ink2)}
+.credb ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.credb li{display:flex;flex-direction:column;gap:1px;border-left:2px solid var(--line);padding-left:8px}
+.credb a{color:var(--ink2);text-decoration:none}
+.credb li span{color:var(--faint);opacity:.85}
+
 footer{text-align:center;font-size:10.5px;color:var(--faint);padding:34px 0 12px;letter-spacing:.06em;line-height:1.9;
   border-top:1px solid var(--line);margin-top:28px}
 .pill{display:inline-block;font-size:9.5px;color:#14161b;background:var(--gold);padding:3px 8px;border-radius:2px;
@@ -857,66 +869,58 @@ footer{text-align:center;font-size:10.5px;color:var(--faint);padding:34px 0 12px
 
 <!-- =============== 美食 =============== -->
 <section id="food">
-  <div class="sec-head"><h2>吃什么</h2><span>Food Guide</span></div>
-
-  <div class="fcard">
-    <div class="fh"><div><div class="name">云之南 South of the Clouds</div><div class="cn">云南米线 · 16 W 8th St</div></div>
-      <div class="when">DEC 16 · walk-in</div></div>
-    <div class="dish">👑 招牌：<b>过桥米线</b>。Greenwich Village 创始店，从华盛顿广场往北 3 分钟。<b>不订位，11:40 前到避开排队</b></div>
-    <div class="place" data-p="minetta"></div>
-  </div>
-
-  <div class="fcard">
-    <div class="fh"><div><div class="name">川山甲 时代广场店</div><div class="cn">川菜 · 353 W 46th St</div></div>
-      <div class="when">DEC 16 晚餐</div></div>
-    <div class="dish">Restaurant Row 上，离时代广场 5 分钟、离酒店 10 分钟。⚠️ <b>认准 46 街这家</b>，另有 23 St Marks Pl 东村店和法拉盛店</div>
-    <div class="place" data-p="mountain"></div>
-  </div>
-
-  <div class="fcard">
-    <div class="fh"><div><div class="name">浙里 CheLi</div><div class="cn">江浙菜 · 19 St. Marks Pl</div></div>
-      <div class="when">DEC 15 · 5:45 已订</div></div>
-    <div class="dish">在 East Village，米其林指南收录。从中央公园 72 街打车约 20–25 分钟，是 Day 3 唯一一段长距离移动</div>
-    <div class="place" data-p="cheli"></div>
-  </div>
+  <div class="sec-head"><h2>吃什么</h2><span>Food Guide · 按时间排序</span></div>
 
   <div class="fcard">
     <div class="fh"><div><div class="name">峨嵋 EMei</div><div class="cn">川菜 · 费城唐人街 · 915 Arch St</div></div>
-      <div class="when">DEC 13 · 12:30 已订</div></div>
+      <div class="when">DEC 13 · 12:30 午餐 · 已订</div></div>
     <div class="dish">Rockville 开过来约 2 小时，正好的停靠点。<b>有两家店，去 Arch St 唐人街这家</b>，不是 Walnut St 老城那家。餐厅旁 1 分钟就是友谊牌坊</div>
     <div class="place" data-p="emei"></div>
   </div>
-
   <div class="fcard">
     <div class="fh"><div><div class="name">Tri Dim Shanghai</div><div class="cn">上海菜 · 上东区</div></div>
-      <div class="when">DEC 14 · 12:30 已订</div></div>
+      <div class="when">DEC 14 · 12:30 午餐 · 已订</div></div>
     <div class="dish">MET 那天的午餐。从博物馆沿 82 街往东走 10 分钟，吃完回馆继续看下半场 —— <b>出馆前先确认再入馆方式</b></div>
     <div class="place" data-p="tridim"></div>
   </div>
-
   <div class="fcard">
     <div class="fh"><div><div class="name">Peppercorn Station</div><div class="cn">川菜 · 66 W 39th St</div></div>
-      <div class="when">DEC 14 · 5:30 已订</div></div>
+      <div class="when">DEC 14 · 17:30 晚餐 · 已订</div></div>
     <div class="dish">和酒店<b>同一条街</b>，步行约 4 分钟。MET 那天回来放下东西就能吃，带宝宝最省力的一顿</div>
     <div class="place" data-p="lunar"></div>
   </div>
-
   <div class="fcard">
     <div class="fh"><div><div class="name">汉朝 Han Dynasty</div><div class="cn">川菜 · 上西区店 · 215 W 85th St</div></div>
-      <div class="when">DEC 15 · 12:30 已订</div></div>
+      <div class="when">DEC 15 · 12:30 午餐 · 已订</div></div>
     <div class="dish">自然历史博物馆那天的午餐，沿 Columbus Ave 往北走约 8 分钟。吃完折回中央公园 81 街入口，顺路</div>
     <div class="place" data-p="donglai"></div>
   </div>
-
+  <div class="fcard">
+    <div class="fh"><div><div class="name">浙里 CheLi</div><div class="cn">江浙菜 · 19 St. Marks Pl</div></div>
+      <div class="when">DEC 15 · 17:45 晚餐 · 已订</div></div>
+    <div class="dish">在 East Village，米其林指南收录。从中央公园 72 街打车约 20–25 分钟，是 Day 3 唯一一段长距离移动</div>
+    <div class="place" data-p="cheli"></div>
+  </div>
+  <div class="fcard">
+    <div class="fh"><div><div class="name">云之南 South of the Clouds</div><div class="cn">云南米线 · 16 W 8th St</div></div>
+      <div class="when">DEC 16 · 11:40 午餐 · walk-in</div></div>
+    <div class="dish">👑 招牌：<b>过桥米线</b>。Greenwich Village 创始店，从华盛顿广场往北 3 分钟。<b>不订位，11:40 前到避开排队</b></div>
+    <div class="place" data-p="minetta"></div>
+  </div>
+  <div class="fcard">
+    <div class="fh"><div><div class="name">川山甲 时代广场店</div><div class="cn">川菜 · 353 W 46th St</div></div>
+      <div class="when">DEC 16 · 18:00 晚餐 · 待订</div></div>
+    <div class="dish">Restaurant Row 上，离时代广场 5 分钟、离酒店 10 分钟。⚠️ <b>认准 46 街这家</b>，另有 23 St Marks Pl 东村店和法拉盛店</div>
+    <div class="place" data-p="mountain"></div>
+  </div>
   <div class="fcard">
     <div class="fh"><div><div class="name">博物馆内就餐</div><div class="cn">The Met Eatery · AMNH Café on 1</div></div>
-      <div class="when">备选</div></div>
+      <div class="when">备选 · 任意午餐</div></div>
     <div class="dish">天气太差或不想出馆时的保底：不用穿脱大衣、不用重新排队安检。有高脚椅，可以请店员帮忙热奶</div>
   </div>
-
   <div class="fcard">
     <div class="fh"><div><div class="name">酒店附近备选</div><div class="cn">Hell's Kitchen · 9th Avenue</div></div>
-      <div class="when">任意晚餐</div></div>
+      <div class="when">备选 · 任意晚餐</div></div>
     <div class="dish">9th Ave 从 39 街往北是曼哈顿餐厅最密集的一段，各国菜系都有，价格更友好。走路 5–10 分钟，累的时候最好的保底</div>
     <div class="place" data-p="ninthave"></div>
   </div>
@@ -1013,8 +1017,43 @@ footer{text-align:center;font-size:10.5px;color:var(--faint);padding:34px 0 12px
 <footer>
   Manhattan Family Christmas · Dec 13–17, 2026<br>
   4 位成人 + 1 位 6 个月宝宝 · 自驾往返 Rockville, MD<br>
-  <span style="opacity:.7">勾选状态保存在本机浏览器 · 图片来自 Wikimedia Commons</span>
+  <span style="opacity:.7">勾选状态保存在本机浏览器</span>
 </footer>
+<details class="cred">
+  <summary>图片来源与许可 · 26 张</summary>
+  <div class="credb">
+    <p>图片均来自 Wikimedia Commons，已缩小后随本站一起托管在 <code>img/</code>。下列作者与许可即为署名；<b>CC BY-SA</b> 条目的再利用需沿用相同许可。点名称可打开原始文件页。</p>
+  <ul>
+    <li><a href="https://commons.wikimedia.org/wiki/File:-Sculptures_in_Roman_Court;_Sacrificial_Altar;_Greek_Sculpture_Gallery;_Statues_in_Greek_and_Roman_Sculpture_Court-_MET_DP323109.jpg" target="_blank" rel="noopener">-Sculptures in Roman Court; Sacrificial Altar; Greek Sculpture Gallery; Statues in Greek and Roman Sculpture Court- MET DP323109.jpg</a><span>Philip Henry Delamotte · CC0</span></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:2008-10-23_Interior_of_the_Metropolitan_03.jpg" target="_blank" rel="noopener">2008-10-23 Interior of the Metropolitan 03.jpg</a><span>Szilas · CC BY-SA 4.0</span></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Arms_and_Armor_gallery_371,_Metropolitan_Museum_of_Art_01.jpg" target="_blank" rel="noopener">Arms and Armor gallery 371, Metropolitan Museum of Art 01.jpg</a><span>TheCatalyst31 · CC BY-SA 4.0</span></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Astor_court_colonnade.jpg" target="_blank" rel="noopener">Astor court colonnade.jpg</a><span>Alawa · CC BY-SA 3.0</span></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Authentic_Mapo_Tofu.jpg" target="_blank" rel="noopener">Authentic Mapo Tofu.jpg</a><span>Sichuanfoodlover · CC BY-SA 4.0</span></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Balaenoptera_musculus_in_American_Museum_of_Natural_History.jpg" target="_blank" rel="noopener">Balaenoptera musculus in American Museum of Natural History.jpg</a><span>Shank27 · CC BY-SA 3.0</span></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Barosaurus_skeleton_in_the_Theodore_Roosevelt_Rotunda,_American_Museum_of_Natural_History,_New_York_City,_November_2024.jpg" target="_blank" rel="noopener">Barosaurus skeleton in the Theodore Roosevelt Rotunda, American Museum of Natural History, New York City, November 2024.jpg</a><span>NevinThompson · CC BY-SA 4.0</span></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Bethesda_Terrace_Central_Park_Manhattan_NYC.jpg" target="_blank" rel="noopener">Bethesda Terrace Central Park Manhattan NYC.jpg</a><span>Daniel Dimitrov · CC BY-SA 4.0</span></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Bow_Bridge_panorama_Central_Park_(86746p).jpg" target="_blank" rel="noopener">Bow Bridge panorama Central Park (86746p).jpg</a><span>Rhododendrites · CC BY-SA 4.0</span></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Central_Park_Mall_and_Literary_Walk_1.jpg" target="_blank" rel="noopener">Central Park Mall and Literary Walk 1.jpg</a><span>Rhododendrites · CC BY-SA 4.0</span></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Charles_Engelhard_Court_(American_Wing_at_The_Met).jpg" target="_blank" rel="noopener">Charles Engelhard Court (American Wing at The Met).jpg</a><span>Freeholdman12 · CC BY 4.0</span></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Crossing_the_Bridge_Noodle_at_Qian_Xiang_Yuan.jpg" target="_blank" rel="noopener">Crossing the Bridge Noodle at Qian Xiang Yuan.jpg</a><span>Baycrest · CC BY-SA 2.5</span></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Dendur_Temple_in_Metropolitan_Museum_of_Art_20240523.jpg" target="_blank" rel="noopener">Dendur Temple in Metropolitan Museum of Art 20240523.jpg</a><span>颐园居 · CC BY 4.0</span></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Head_of_the_Virgin_by_Emmanuel_Tzan%C3%A8s_European_Paintings_in_Gallery_303_The_Metropolitan_Museum_of_Art.jpg" target="_blank" rel="noopener">Head of the Virgin by Emmanuel Tzanès European Paintings in Gallery 303 The Metropolitan Museum of Art.jpg</a><span>EgorovaSvetlana · CC BY-SA 4.0</span></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Marble_statue_of_a_kouros_(youth)_MET_DT247656.jpg" target="_blank" rel="noopener">Marble statue of a kouros (youth) MET DT247656.jpg</a><span>未署名 · CC0</span></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Mott_Street,_Chinatown,_Manhattan,_New_York_(7237352760).jpg" target="_blank" rel="noopener">Mott Street, Chinatown, Manhattan, New York (7237352760).jpg</a><span>Ken Lund from Reno, Nevada, USA · CC BY-SA 2.0</span></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Richard_Gilder_Center_for_Science,_Education,_and_Innovation_-_entrance.jpg" target="_blank" rel="noopener">Richard Gilder Center for Science, Education, and Innovation - entrance.jpg</a><span>Zeete · CC BY-SA 4.0</span></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Rockefeller_Center_Christmas_Tree,_2023-12-02.jpg" target="_blank" rel="noopener">Rockefeller Center Christmas Tree, 2023-12-02.jpg</a><span>JJonahJackalope · CC BY-SA 4.0</span></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Rose_Center_for_Earth_and_Space.jpg" target="_blank" rel="noopener">Rose Center for Earth and Space.jpg</a><span>Work of Spheroide · Public domain</span></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Saks_Fifth_Avenue%2BNew%2BYork%2BHoliday%2BWindows%2B2020%2Bxmas%2Bwindowalk_02.jpg" target="_blank" rel="noopener">Saks Fifth Avenue+New+York+Holiday+Windows+2020+xmas+windowalk 02.jpg</a><span>sabeen19 · CC0</span></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Times_Square_at_night_20170313.jpg" target="_blank" rel="noopener">Times Square at night 20170313.jpg</a><span>Suicasmo · CC BY-SA 4.0</span></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Tyrannosaurus_rex_at_the_American_Museum_of_Natural_History.jpg" target="_blank" rel="noopener">Tyrannosaurus rex at the American Museum of Natural History.jpg</a><span>Ryan Schwark · CC0</span></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Van_Gogh_Self-Portrait_with_Straw_Hat_1887-Metropolitan.jpg" target="_blank" rel="noopener">Van Gogh Self-Portrait with Straw Hat 1887-Metropolitan.jpg</a><span>Vincent van Gogh · Public domain</span></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Washington_Crossing_the_Delaware_by_Emanuel_Leutze,_MMA-NYC,_1851.jpg" target="_blank" rel="noopener">Washington Crossing the Delaware by Emanuel Leutze, MMA-NYC, 1851.jpg</a><span>Emanuel Leutze · Public domain</span></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Washington_Square_Arch_September_2022.jpg" target="_blank" rel="noopener">Washington Square Arch September 2022.jpg</a><span>Kidfly182 · CC BY-SA 4.0</span></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Young_Woman_with_a_Water_Pitcher_MET_DP353257.jpg" target="_blank" rel="noopener">Young Woman with a Water Pitcher MET DP353257.jpg</a><span>Johannes Vermeer · CC0</span></li>
+  </ul>
+  </div>
+</details>
+
 </div>
 
 <nav>
@@ -1237,69 +1276,69 @@ var LRMAP = {
 var LRORDER = ["hotel","met","amnh","cpark81","wsp","chinatown","rock","saks","times","emei","rest","restaurant","apps"];
 
 /* ============ 图片卡片数据 ============ */
-var IMG = "https://upload.wikimedia.org/wikipedia/commons/thumb/";
+var IMG = "img/";          /* 图片自己托管，见 README：热链拿不到统一尺寸，且手机上常加载失败 */
 var G = {
   met:{title:"MET 必看 · 按今天走的顺序",sub:"左右滑动 · 前 6 个是上半场，后 5 个是下半场",items:[
     {t1:"大厅穹顶",t2:"The Great Hall",w:"上半场 · 一进门 Gallery 100",d:"进门第一眼的巨大穹顶和花卉装置。先在这里寄大衣、拿纸地图、分配今天的路线。",
-     i:"7/74/2008-10-23_Interior_of_the_Metropolitan_03.jpg/960px-2008-10-23_Interior_of_the_Metropolitan_03.jpg"},
+     i:"2008-10-23-interior-of-the-metropolitan-03.jpg"},
     {t1:"丹德神庙",t2:"Temple of Dendur",w:"上半场 · 埃及厅 Gallery 131",d:"整座公元前 15 年的努比亚神庙搬进玻璃大厅，旁边是水池。MET 最震撼的一间，开门第一个小时人最少。",
-     i:"3/34/Dendur_Temple_in_Metropolitan_Museum_of_Art_20240523.jpg/960px-Dendur_Temple_in_Metropolitan_Museum_of_Art_20240523.jpg"},
+     i:"dendur-temple-in-metropolitan-museum-of-art-20240523.jpg"},
     {t1:"美国厅中庭",t2:"Charles Engelhard Court",w:"上半场 · 美国厅 Gallery 700",d:"玻璃顶中庭 + 整面 1824 年银行立面，还有蒂法尼彩玻璃和圣高登斯的镀金《黛安娜》。有长椅和树，<b>全馆最舒服的休息点</b>，适合老人歇脚、宝宝换气。",
-     i:"2/22/Charles_Engelhard_Court_%28American_Wing_at_The_Met%29.jpg/960px-Charles_Engelhard_Court_%28American_Wing_at_The_Met%29.jpg"},
+     i:"charles-engelhard-court-american-wing-at-the-met.jpg"},
     {t1:"华盛顿横渡特拉华河",t2:"Washington Crossing the Delaware · Leutze",w:"上半场 · 二楼美国厅 Gallery 760",d:"3.8 米 × 6.5 米的巨幅，美国最有名的历史画。<b>就在 Engelhard 中庭上一层</b>，在中庭歇脚时顺便上去看一眼。",
-     i:"9/95/Washington_Crossing_the_Delaware_by_Emanuel_Leutze%2C_MMA-NYC%2C_1851.jpg/960px-Washington_Crossing_the_Delaware_by_Emanuel_Leutze%2C_MMA-NYC%2C_1851.jpg"},
+     i:"washington-crossing-the-delaware-by-emanuel-leutze-m.jpg"},
     {t1:"盔甲与武器厅",t2:"Arms & Armor",w:"上半场 · 一楼 Gallery 371",d:"四匹披甲战马列队，视觉冲击最强。小朋友和成年人都爱，就在美国厅南边一拐。",
-     i:"9/95/Arms_and_Armor_gallery_371%2C_Metropolitan_Museum_of_Art_01.jpg/960px-Arms_and_Armor_gallery_371%2C_Metropolitan_Museum_of_Art_01.jpg"},
+     i:"arms-and-armor-gallery-371-metropolitan-museum-of-ar.jpg"},
     {t1:"阿斯特中式庭院",t2:"Astor Chinese Garden Court",w:"上半场收尾 · 二楼 Gallery 217",d:"苏州园林原样复建，有水有太湖石，全馆最安静的一间，中文语境下特别有共鸣。推车从 372 旁的电梯上来。",
-     i:"2/25/Astor_court_colonnade.jpg/960px-Astor_court_colonnade.jpg"},
+     i:"astor-court-colonnade.jpg"},
     {t1:"希腊罗马雕塑院",t2:"Greek & Roman Court",w:"下半场 · 一楼 Gallery 162",d:"天光大厅里满是大理石雕像，空间开阔，<b>推车最好走的一个展厅</b>，宝宝也最容易安静。",
-     i:"e/e0/-Sculptures_in_Roman_Court%3B_Sacrificial_Altar%3B_Greek_Sculpture_Gallery%3B_Statues_in_Greek_and_Roman_Sculpture_Court-_MET_DP323109.jpg/960px--Sculptures_in_Roman_Court%3B_Sacrificial_Altar%3B_Greek_Sculpture_Gallery%3B_Statues_in_Greek_and_Roman_Sculpture_Court-_MET_DP323109.jpg"},
+     i:"sculptures-in-roman-court-sacrificial-altar-greek-sc.jpg"},
     {t1:"希腊青年立像",t2:"Marble statue of a kouros",w:"下半场 · 153 / 154 雕像长廊",d:"公元前 590 年的大理石少年像，希腊早期雕塑的教科书作品。从大厅往罗马中庭走的路上就会经过。",
-     i:"8/8f/Marble_statue_of_a_kouros_%28youth%29_MET_DT247656.jpg/960px-Marble_statue_of_a_kouros_%28youth%29_MET_DT247656.jpg"},
+     i:"marble-statue-of-a-kouros-youth-met-dt247656.jpg"},
     {t1:"欧洲绘画",t2:"European Paintings 1250–1800",w:"下半场 · 二楼 Gallery 600–644",d:"伦勃朗、维米尔、卡拉瓦乔、埃尔·格列柯、老布鲁盖尔《收割者》都在这一片。2023 年重装后是自然采光，从大楼梯上来就是入口。",
-     i:"5/53/Head_of_the_Virgin_by_Emmanuel_Tzan%C3%A8s_European_Paintings_in_Gallery_303_The_Metropolitan_Museum_of_Art.jpg/960px-Head_of_the_Virgin_by_Emmanuel_Tzan%C3%A8s_European_Paintings_in_Gallery_303_The_Metropolitan_Museum_of_Art.jpg"},
+     i:"head-of-the-virgin-by-emmanuel-tzan-s-european-paint.jpg"},
     {t1:"维米尔《持水罐的少妇》",t2:"Young Woman with a Water Pitcher · Vermeer",w:"下半场 · 欧洲绘画 600–644 内",d:"全世界公认的维米尔只有约 35 幅，MET 一家就有 5 幅，这张是最有名的。<b>具体展厅号到场看指示牌</b>——画作偶尔会换厅。",
-     i:"0/03/Young_Woman_with_a_Water_Pitcher_MET_DP353257.jpg/960px-Young_Woman_with_a_Water_Pitcher_MET_DP353257.jpg"},
+     i:"young-woman-with-a-water-pitcher-met-dp353257.jpg"},
     {t1:"梵高《戴草帽的自画像》",t2:"Self-Portrait with a Straw Hat · van Gogh",w:"有时间再看 · 19 世纪厅 800–830",d:"梵高、莫奈《睡莲》、德加、修拉都在 19 世纪厅，<b>和欧洲绘画同一层、继续往西走</b>。看完 600–644 还有劲就过去，没劲就留给下次。",
-     i:"a/a8/Van_Gogh_Self-Portrait_with_Straw_Hat_1887-Metropolitan.jpg/960px-Van_Gogh_Self-Portrait_with_Straw_Hat_1887-Metropolitan.jpg"}
+     i:"van-gogh-self-portrait-with-straw-hat-1887-metropoli.jpg"}
   ]},
   amnh:{title:"自然历史博物馆必看",sub:"左右滑动 · 五个重点展厅",items:[
     {t1:"重龙骨架",t2:"Barosaurus, Roosevelt Rotunda",w:"一楼大厅 · 进门即见",d:"15 米高的重龙抬头护幼，是全馆第一张照片。从 81 St 地铁通道进来会先到地下层，记得上到一楼大厅看这个。",
-     i:"e/eb/Barosaurus_skeleton_in_the_Theodore_Roosevelt_Rotunda%2C_American_Museum_of_Natural_History%2C_New_York_City%2C_November_2024.jpg/960px-Barosaurus_skeleton_in_the_Theodore_Roosevelt_Rotunda%2C_American_Museum_of_Natural_History%2C_New_York_City%2C_November_2024.jpg"},
+     i:"barosaurus-skeleton-in-the-theodore-roosevelt-rotund.jpg"},
     {t1:"霸王龙 · 恐龙厅",t2:"T. rex, Fossil Halls",w:"四楼 · 必看",d:"全馆招牌。四楼整层都是化石，恐龙厅动线清楚，推车一路通。看完这层基本就值票价了。",
-     i:"1/17/Tyrannosaurus_rex_at_the_American_Museum_of_Natural_History.jpg/960px-Tyrannosaurus_rex_at_the_American_Museum_of_Natural_History.jpg"},
+     i:"tyrannosaurus-rex-at-the-american-museum-of-natural.jpg"},
     {t1:"蓝鲸海洋生物厅",t2:"Milstein Hall of Ocean Life",w:"一楼 / 地下层",d:"29 米蓝鲸模型悬在昏暗蓝光大厅里。<b>6 个月宝宝对这里反应最好</b>：光线柔和、空间大、安静，适合喂奶休息。",
-     i:"a/ad/Balaenoptera_musculus_in_American_Museum_of_Natural_History.jpg/960px-Balaenoptera_musculus_in_American_Museum_of_Natural_History.jpg"},
+     i:"balaenoptera-musculus-in-american-museum-of-natural.jpg"},
     {t1:"吉尔德中心",t2:"Gilder Center",w:"2023 年新馆",d:"洞穴形的混凝土中庭，建筑本身就是展品。里面有蝴蝶馆和昆虫馆，<b>可能需要单独的时段票</b>，订票时注意。",
-     i:"9/9f/Richard_Gilder_Center_for_Science%2C_Education%2C_and_Innovation_-_entrance.jpg/960px-Richard_Gilder_Center_for_Science%2C_Education%2C_and_Innovation_-_entrance.jpg"},
+     i:"richard-gilder-center-for-science-education-and-inno.jpg"},
     {t1:"海登球幕 · 天体馆",t2:"Rose Center for Earth & Space",w:"北侧新馆",d:"玻璃立方体里的巨型球体。太空秀座位有限、要排队，带宝宝可以只看外围的宇宙步道和陨石。",
-     i:"0/01/Rose_Center_for_Earth_and_Space.jpg/960px-Rose_Center_for_Earth_and_Space.jpg"}
+     i:"rose-center-for-earth-and-space.jpg"}
   ]},
   cp:{title:"中央公园推车路线",sub:"81 街入口 → 72 街出口 · 约 2 km 全平路",items:[
     {t1:"毕士达平台与喷泉",t2:"Bethesda Terrace",w:"① 路线核心",d:"公园最美的建筑群，水天使喷泉 + 彩砖拱廊。下沉平台有<b>坡道</b>，推车不用抬。冬天人少，拍照最好。",
-     i:"6/64/Bethesda_Terrace_Central_Park_Manhattan_NYC.jpg/960px-Bethesda_Terrace_Central_Park_Manhattan_NYC.jpg"},
+     i:"bethesda-terrace-central-park-manhattan-nyc.jpg"},
     {t1:"林荫大道",t2:"The Mall & Literary Walk",w:"② 从喷泉往南",d:"百年美国榆树拱成的隧道，是公园唯一的笔直大道。宽、平、有长椅，推车和老人都最轻松的一段。",
-     i:"b/b5/Central_Park_Mall_and_Literary_Walk_1.jpg/960px-Central_Park_Mall_and_Literary_Walk_1.jpg"},
+     i:"central-park-mall-and-literary-walk-1.jpg"},
     {t1:"弓桥",t2:"Bow Bridge",w:"③ 喷泉往西北",d:"湖面上的铸铁拱桥，背景是上西区天际线。桥面平缓好推。若体力不够，这个可以跳过直接往 72 街出。",
-     i:"9/91/Bow_Bridge_panorama_Central_Park_%2886746p%29.jpg/960px-Bow_Bridge_panorama_Central_Park_%2886746p%29.jpg"}
+     i:"bow-bridge-panorama-central-park-86746p.jpg"}
   ],places:["cpark81","bethesda","cpmall","bowbridge","cpark72"]},
   village:{title:"村里 + 唐人街",sub:"全程步行 · ②A/②B 午餐二选一 · ③ 唐人街休息",items:[
     {t1:"华盛顿广场拱门",t2:"Washington Square Arch",w:"① W 4 St 地铁出站即到",d:"纽约大学的精神地标。拱门正对第五大道，常有街头钢琴和表演。1 小时足够，NYU 校园就散在公园四周。",
-     i:"c/c0/Washington_Square_Arch_September_2022.jpg/960px-Washington_Square_Arch_September_2022.jpg"},
+     i:"washington-square-arch-september-2022.jpg"},
     {t1:"云之南 South of the Clouds",t2:"16 W 8th St · 云南米线",w:"② 公园往北 3 分钟 · 午餐",d:"Greenwich Village 的创始店，招牌是<b>过桥米线</b>。<b>不订位，直接 walk-in</b>，所以建议 11:40 前到，避开午市排队。",
-     i:"9/92/Crossing_the_Bridge_Noodle_at_Qian_Xiang_Yuan.jpg/960px-Crossing_the_Bridge_Noodle_at_Qian_Xiang_Yuan.jpg"},
+     i:"crossing-the-bridge-noodle-at-qian-xiang-yuan.jpg"},
     {t1:"Chow House（二选一）",t2:"181 Bleecker St · 川菜",w:"②B 公园往南 5 分钟 · 去唐人街更近",d:"另一个午餐选项，正宗川菜。<b>和云之南二选一</b>，当天看排队情况决定。位置更顺路——吃完一路往南走 18 分钟就是唐人街。",
-     i:"7/73/Authentic_Mapo_Tofu.jpg/960px-Authentic_Mapo_Tofu.jpg"},
+     i:"authentic-mapo-tofu.jpg"},
     {t1:"曼哈顿唐人街",t2:"Mott St · Canal St",w:"③ 饭后步行 18–25 分钟",d:"Mott St 是老唐人街的主街，招牌密、烟火气足。<b>13:25–15:30 这 2 小时是今天唯一的休息窗口</b>：找家点心店坐下来，宝宝在推车里补一觉。老街人行道窄，推车尽量走 Canal 或 Centre St。",
-     i:"d/df/Mott_Street%2C_Chinatown%2C_Manhattan%2C_New_York_%287237352760%29.jpg/960px-Mott_Street%2C_Chinatown%2C_Manhattan%2C_New_York_%287237352760%29.jpg"}
+     i:"mott-street-chinatown-manhattan-new-york-7237352760.jpg"}
   ],places:["wsp","minetta","chowhouse","chinatown"]},
   midtown:{title:"中城圣诞三站",sub:"16:00 之后 · 晚餐夹在第二和第三站之间",items:[
     {t1:"洛克菲勒圣诞树",t2:"Rockefeller Center Tree",w:"① 16:00–17:00",d:"约 25 米高的云杉，顶上是施华洛世奇星。<b>16 点刚亮灯时人最少</b>，19 点后挤到推车很难走。顺便看 Channel Gardens 天使灯。",
-     i:"9/95/Rockefeller_Center_Christmas_Tree%2C_2023-12-02.jpg/960px-Rockefeller_Center_Christmas_Tree%2C_2023-12-02.jpg"},
+     i:"rockefeller-center-christmas-tree-2023-12-02.jpg"},
     {t1:"时代广场",t2:"Times Square",w:"② 17:00–17:45 · 步行 12 分钟",d:"看一眼大屏幕就够，不建议久留——人极多，推车要紧跟。好处是酒店就在西侧，随时可以撤回去。看完往西北走 5 分钟就是川山甲 46 街店。",
-     i:"d/dc/Times_Square_at_night_20170313.jpg/960px-Times_Square_at_night_20170313.jpg"},
+     i:"times-square-at-night-20170313.jpg"},
     {t1:"Saks 灯光秀 · 第五大道",t2:"Saks Fifth Avenue Light Show",w:"③ 19:45 晚餐后 · 折回东边",d:"整栋百货外立面的灯光秀，配乐，每约 10 分钟一轮。<b>晚餐后来更亮更好看</b>，而且就在圣诞树马路对面，可以再看一次树。再往南看 Bergdorf、Cartier 橱窗。",
-     i:"c/cd/Saks_Fifth_Avenue%2BNew%2BYork%2BHoliday%2BWindows%2B2020%2Bxmas%2Bwindowalk_02.jpg/960px-Saks_Fifth_Avenue%2BNew%2BYork%2BHoliday%2BWindows%2B2020%2Bxmas%2Bwindowalk_02.jpg"}
+     i:"saks-fifth-avenue-new-york-holiday-windows-2020-xmas.jpg"}
   ],places:["rock","times","saks"]}
 };
 
@@ -1469,12 +1508,16 @@ document.querySelectorAll('.place[data-p]').forEach(function(el){ el.innerHTML =
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
 })();
 
+/* 图片放在同源的 img/ 下（已缩到 520px 宽）：和站点一起缓存，
+   加到 iPhone 主屏幕后也不用再跨域去 Wikimedia 取图 */
+function imgURL(i){ return IMG + i; }
+
 function galHTML(key){
   var g=G[key]; if(!g) return "";
   var h='<div class="gh"><span>'+esc(g.title)+'</span><em>'+esc(g.sub)+'</em></div><div class="scroller">';
   g.items.forEach(function(it,n){
     h+='<div class="gcard"><div class="imgwrap"><div class="ph">图片加载中…</div>'+
-       '<img loading="lazy" referrerpolicy="no-referrer" alt="'+esc(it.t2)+'" src="'+IMG+it.i+'">'+
+       '<img decoding="async" fetchpriority="low" referrerpolicy="no-referrer" alt="'+esc(it.t2)+'" src="'+imgURL(it.i)+'">'+
        '<div class="num">'+(n+1)+'</div></div>'+
        '<div class="gb"><div class="t1">'+esc(it.t1)+'</div><div class="t2">'+esc(it.t2)+'</div>'+
        '<div class="t3">'+it.w+'</div><div class="t4">'+it.d+'</div></div></div>';
@@ -1485,13 +1528,49 @@ function galHTML(key){
 }
 document.querySelectorAll('.gal[data-g]').forEach(function(el){ el.innerHTML = galHTML(el.dataset.g); });
 
-/* image fade-in / fallback */
+/* image fade-in / 失败重试一次 */
 document.querySelectorAll('.gcard img').forEach(function(im){
-  function show(){ im.classList.add('on'); var ph=im.parentNode.querySelector('.ph'); if(ph) ph.style.display='none'; }
+  function ph(){ return im.parentNode.querySelector('.ph'); }
+  function show(){ im.classList.add('on'); var p=ph(); if(p) p.style.display='none'; }
   if(im.complete && im.naturalWidth) show();
   im.addEventListener('load',show);
-  im.addEventListener('error',function(){ var ph=im.parentNode.querySelector('.ph'); if(ph) ph.textContent='🖼️ 需联网加载'; });
+  im.addEventListener('error',function(){
+    var p=ph();
+    if(!im.dataset.retried){                     /* 网络抖一下就重来一次，别直接放弃 */
+      im.dataset.retried='1';
+      if(p) p.textContent='重新加载…';
+      var u=im.src.split('?')[0];
+      setTimeout(function(){ im.src=u+'?r='+Date.now(); },1500);
+      return;
+    }
+    if(p) p.textContent='🖼️ 需联网加载';
+  });
 });
+
+/* 预加载所有图片卡的图：加到 iPhone 主屏幕后是独立的缓存，
+   等滑到那张卡再拿图经常拿不到，所以进页面就先把 26 张全部抓回来暖好缓存。
+   并发 3 条，排在首屏渲染之后，不跟地图抢带宽。 */
+(function(){
+  var urls=[], seen={};
+  Object.keys(G).forEach(function(k){
+    (G[k].items||[]).forEach(function(it){
+      if(!it || !it.i) return;
+      var u=imgURL(it.i);
+      if(!seen[u]){ seen[u]=1; urls.push(u); }
+    });
+  });
+  var i=0, done=0;
+  function next(){
+    if(i>=urls.length) return;
+    var u=urls[i++], im=new Image();
+    im.referrerPolicy='no-referrer';
+    im.onload=im.onerror=function(){ done++; next(); };
+    im.src=u;
+  }
+  function start(){ for(var n=0;n<3;n++) next(); }
+  if('requestIdleCallback' in window) requestIdleCallback(start,{timeout:2500});
+  else setTimeout(start,1200);
+})();
 
 /* ============ 复制地址 ============ */
 var toastEl=document.getElementById('toast'), toastT;
@@ -1730,7 +1809,8 @@ window.addEventListener('scroll',sync,{passive:true}); sync();
     var W=D.w, H=D.h;
     /* 楼层图层（MET 馆内图）：原色底图，固定按浅色配色渲染 */
     var FLS=D.floors||null, LT=!!D.lightOnly||LIGHT;
-    function col(s){ return (LT && s.cl) ? s.cl : s.c; }
+    function col(s){ return (LT && s.cl) ? s.cl : s.c; }   /* 画在底图上的线 */
+    function uic(s){ return s.c; }                          /* 字幕 / 图例：永远在深色 UI 行上 */
     function att(s,i){ return ' data-s="'+i+'"'+(FLS?' data-f="'+(s.fl||FLS[0].id)+'"':''); }
     var h='<div class="rmh"><span class="ic">'+(FLS?'🏛️':'🗺️')+'</span><span class="tx"><b>'+esc(D.title)+
           '</b><span>'+esc(D.sub)+'</span></span>';
@@ -1766,11 +1846,11 @@ window.addEventListener('scroll',sync,{passive:true}); sync();
          '<i class="dot">'+m.n+'</i><span class="chip"><b>'+esc(m.t)+'</b>'+
          (m.s?'<em>'+esc(m.s)+'</em>':'')+'</span></div>';
     });
-    h+='<div class="lift"></div><div class="hd"></div></div>';
-    h+='<div class="rmcap"><span></span></div><div class="rmbar"></div></div>';
+    h+='<div class="lift"></div><div class="hd"></div></div></div>';
+    h+='<div class="rmcap"><div class="rmbar"></div><span></span></div>';
     var seen={}, lg='';
     D.segs.forEach(function(s){ if(!seen[s.m]){ seen[s.m]=1;
-      lg+='<span data-m="'+s.m+'"><i style="background:'+col(s)+'"></i>'+esc(s.ml)+'</span>'; } });
+      lg+='<span data-m="'+s.m+'"><i style="background:'+uic(s)+'"></i>'+esc(s.ml)+'</span>'; } });
     h+='<div class="rmfoot"><span class="lg">'+lg+'</span>'+
        '<span class="at">'+esc(D.att||'底图 © OpenStreetMap · 路线 OSRM')+'</span></div>';
     host.innerHTML=h;
@@ -1779,6 +1859,7 @@ window.addEventListener('scroll',sync,{passive:true}); sync();
 
     var stage=host.querySelector('.rmstage'),
         img=host.querySelector('.rmstage > img'),
+        capbox=host.querySelector('.rmcap'),
         caps=host.querySelector('.rmcap span'),
         bar=host.querySelector('.rmbar'),
         head=host.querySelector('.hd'),
@@ -1850,6 +1931,26 @@ window.addEventListener('scroll',sync,{passive:true}); sync();
       Object.keys(mks).forEach(function(k){ if(k!==id) mks[k].classList.remove('ac'); });
       if(on){ e.classList.add('ac'); e.classList.add('dn'); }
     }
+    /* 字幕行按最长的那条文案预留高度，播放时就不会把下面的内容顶来顶去。
+       必须在地图已展开（有布局）之后量，否则 scrollHeight 是 0。 */
+    var fitted=false;
+    function fitCap(){
+      if(!capbox.offsetWidth) return false;
+      var keep=caps.innerHTML, mh=0;
+      capbox.style.minHeight='0px';
+      var list=D.segs.map(function(s){
+        return '<span class="md">'+esc(s.ml)+'</span>'+s.lab; });
+      list.push('<span class="md">全程回看</span>'+esc(D.sub));
+      if(D.wsub) list.push('<span class="md">★ 名作</span>'+D.wsub);
+      list.forEach(function(t){ caps.innerHTML=t;
+        if(capbox.scrollHeight>mh) mh=capbox.scrollHeight; });
+      caps.innerHTML=keep;
+      capbox.style.minHeight=mh+'px';
+      return true;
+    }
+    window.addEventListener('resize',function(){ fitted=false; },{passive:true});
+    window.addEventListener('orientationchange',function(){ fitted=false; });
+
     var stlist=[];                                /* ★ 名作标记 */
     host.querySelectorAll('.mk.st').forEach(function(e){ stlist.push(e); });
     function stars(i){
@@ -1865,10 +1966,10 @@ window.addEventListener('scroll',sync,{passive:true}); sync();
       host.querySelectorAll('.rmfoot .lg span[data-m]').forEach(function(sp){
         var sg=null;
         D.segs.forEach(function(x){ if(!sg && x.m===sp.dataset.m) sg=x; });
-        if(sg) sp.querySelector('i').style.background=col(sg);
+        if(sg) sp.querySelector('i').style.background=uic(sg);
       });
       var md=host.querySelector('.rmcap .md');
-      if(md && lastSeg>=0) md.style.color=col(D.segs[lastSeg]);
+      if(md && lastSeg>=0) md.style.color=uic(D.segs[lastSeg]);
       var b=host.querySelector('[data-act="th"]');
       if(b) b.textContent = LIGHT?'🌙':'☀️';
     }
@@ -1876,7 +1977,7 @@ window.addEventListener('scroll',sync,{passive:true}); sync();
     function cap(i){
       lastSeg=i;
       var s=D.segs[i];
-      caps.innerHTML='<span class="md" style="color:'+col(s)+'">'+esc(s.ml)+'</span>'+s.lab;
+      caps.innerHTML='<span class="md" style="color:'+uic(s)+'">'+esc(s.ml)+'</span>'+s.lab;
     }
 
     if(reduce){                                  // 关闭动画：直接显示完整路线
@@ -1912,10 +2013,11 @@ window.addEventListener('scroll',sync,{passive:true}); sync();
         if(FLS) setFloor(D.f0||FLS[0].id);        /* 全景回看：回到主楼层 */
         if(stlist.length){                        /* 结尾全景：把所有 ★ 名作一起标出来 */
           stlist.forEach(function(e){ e.classList.add('ac'); });
-          if(D.wsub) caps.innerHTML='<span class="md" style="color:#a8651a">★ 名作</span>'+D.wsub;
+          if(D.wsub) caps.innerHTML='<span class="md" style="color:var(--gold)">★ 名作</span>'+D.wsub;
         } }
     }
     function step(now){
+      if(!fitted) fitted=fitCap();                /* 展开后第一帧量一次字幕行高度 */
       if(jumpTo>=0){                              /* 点楼层按钮：跳到该层第一段 */
         var k=jumpTo; jumpTo=-1;
         lives.forEach(function(p,i){ p.style.strokeDashoffset=lens[i]; glows[i].style.strokeDashoffset=lens[i]; });
